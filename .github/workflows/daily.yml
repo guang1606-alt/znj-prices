@@ -1,0 +1,89 @@
+name: 终南集每日更新
+
+"on":
+  schedule:
+    # UTC, corresponding to 08:17, 13:17 and 19:17 in Asia/Shanghai.
+    - cron: '17 0,5,11 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: znj-prices-daily-main
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  refresh:
+    if: github.repository == 'guang1606-alt/znj-prices' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    env:
+      TZ: Asia/Shanghai
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          package-manager-cache: false
+
+      - name: 准备中文字体及临时渲染环境
+        run: |
+          set -euo pipefail
+          echo "CHROME_BIN=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          google-chrome --version
+          sudo apt-get -qq update
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+          npm install --prefix "$RUNNER_TEMP/znj" --no-save --no-package-lock \
+            --ignore-scripts --no-audit --no-fund playwright-core@1.62.1 jsqr@1.4.0
+          echo "NODE_PATH=$RUNNER_TEMP/znj/node_modules" >> "$GITHUB_ENV"
+
+      - name: 访客读取官网公告并制作长图与文案
+        run: node .github/daily/run.cjs
+
+      - name: 核对更新文件
+        id: changes
+        run: |
+          set -euo pipefail
+          git diff --cached --quiet
+          git ls-files -z -m -o --exclude-standard > "$RUNNER_TEMP/znj-paths"
+          if [[ ! -s "$RUNNER_TEMP/znj-paths" ]]; then
+            echo '没有新公告，保留当前版本。' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          allowed='^updates/(issues\.js|[0-9]{4}-[0-9]{2}-[0-9]{2}/(poster\.jpg|source\.png|cover\.jpg|copy\.txt))$'
+          while IFS= read -r -d '' file; do
+            if [[ ! "$file" =~ $allowed || ! -f "$file" || ! -s "$file" || -L "$file" ]]; then
+              echo '发现清单外变动、删除、链接或空文件，已停止。' >&2
+              exit 1
+            fi
+            git add -- "$file"
+          done < "$RUNNER_TEMP/znj-paths"
+          node --check updates/issues.js
+          git diff --cached --stat
+          echo 'publish=true' >> "$GITHUB_OUTPUT"
+
+      - name: 提交日报并触发 Pages 构建
+        if: steps.changes.outputs.publish == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m "更新终南集产品日报 $(date +%F)"
+          gh auth setup-git --hostname github.com
+          # A concurrent edit must never be overwritten. A normal push fails
+          # on divergence and the next run will pick up the current main.
+          git push origin HEAD:refs/heads/main
+          # Commits made using GITHUB_TOKEN do not cause a branch build.
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
+          echo "已提交 $(git rev-parse --short HEAD)，已请求 Pages 构建。" >> "$GITHUB_STEP_SUMMARY"

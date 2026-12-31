@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#061411">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>每日更新 · 终南集</title>
+<link rel="icon" href="../brand.jpg">
+<style>
+:root{--paper:#fcfaf0;--gold:#e6c283;--ink:#061411;--hair:#c7ad7860;--muted:#bbcbc3;--serif:Georgia,"Songti SC",STSong,"Noto Serif CJK SC",serif;background:var(--ink);color:var(--paper);font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}
+body,p,h1,h2,h3,ol,dl,dd{margin:0}
+a,button,select{color:inherit;font:inherit;cursor:pointer;text-decoration:none;touch-action:manipulation}
+a:hover,button:hover{color:#ffdd96}
+button,select{border:0;padding:0;background:none}
+a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+[hidden]{display:none!important}
+.wrap{width:min(1100px,91%);margin:auto}
+header{border-bottom:1px solid #44605255}
+.row,.nav,.brand,.actions,.button,.pager,.viewbar,summary,footer .wrap{display:flex;align-items:center;gap:15px}
+.nav{height:74px;font-size:14px;gap:32px;font-weight:550}
+.brand{font-size:21px;font-weight:680;letter-spacing:1px;gap:9px;margin-right:auto}
+.brand img{border-radius:50%;width:41px;height:41px}
+.register,.primary{color:#172d26;background:linear-gradient(115deg,#f5dea3,#dab372);border-radius:9px;font-weight:600}
+.register{padding:8px 17px}
+.primary:hover,.register:hover{color:var(--ink);background:#f9e7bc}
+.row{justify-content:space-between;min-height:84px}
+.row strong{font-size:20px;letter-spacing:.08em}
+.row em{margin-left:15px;color:var(--gold);font:12px/1.3 Georgia,serif;letter-spacing:.18em}
+.pager{font-size:14px;gap:10px}
+.pager button{min-width:36px;min-height:40px;border-radius:8px;font-size:19px}
+.pager button:disabled{opacity:.3;cursor:default}
+.pager select{border:1px solid #acbbad58;border-radius:8px;min-height:40px;padding:5px 10px;color:var(--paper);background:#112821;font-variant-numeric:tabular-nums}
+#warning{color:#edcf96;font-size:14px;padding:10px 0}
+.hero{isolation:isolate;position:relative;border-top:1px solid var(--hair);padding:50px 0 46px;overflow:hidden}
+#cover{position:absolute;top:50%;transform:translateY(-50%);right:-1%;width:56%;height:auto;z-index:-2;mask-image:linear-gradient(to right, transparent, black 34%)}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,#06141173,transparent 19%,transparent 80%,#061411ce)}
+.issue{display:flex;gap:18px;align-items:baseline;color:var(--gold)}
+.issue time{font:normal 46px/1 var(--serif);letter-spacing:.025em}
+.issue span{letter-spacing:.13em;font:15px Georgia,serif}
+h1{font:650 clamp(42px,5.4vw,66px)/1.2 var(--serif);white-space:pre-line;letter-spacing:.04em;margin:27px 0 18px;text-wrap:balance;overflow-wrap:anywhere}
+#deck{color:#e1e5da;font-size:17px;max-width:49%;line-height:1.85}
+.actions{margin-top:32px;gap:12px;flex-wrap:wrap}
+.button{justify-content:center;gap:8px;border:1px solid var(--hair);padding:11px 18px;font-size:14px;font-weight:600;border-radius:9px;min-height:46px}
+.button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#stats{display:flex;align-items:stretch;justify-content:space-around;border-block:1px solid var(--hair);padding:22px 0}
+#stats>div{flex:1;text-align:center;position:relative}
+#stats>div+div:before{content:"";position:absolute;left:0;top:15%;width:1px;height:70%;background:var(--hair)}
+dt{color:var(--gold);font:600 28px/1.25 var(--serif)}
+dd{font-size:14px;color:var(--muted);margin-top:5px}
+.content{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:7%;margin-top:42px;align-items:start}
+#sections section{border-bottom:1px solid #adc2b32f;padding-bottom:30px;margin-bottom:30px}
+h2{font:600 25px/1.45 var(--serif);letter-spacing:.04em;color:var(--gold)}
+h2 small{font:italic 21px Georgia;margin-right:18px;color:#c29e60}
+h3{font-weight:600;font-size:17px;margin:21px 0 4px}
+#sections p,#steps{font-size:16px;line-height:1.95;color:#becfc6}
+#sections p,#sections h3,#steps li,#deck{overflow-wrap:anywhere}
+aside{position:sticky;top:24px;align-self:start;background:#10261f;border:1px solid #c3c5873a;border-radius:15px;padding:25px}
+aside h2{font-size:21px}
+#steps{padding-left:21px;margin:16px 0 24px;font-size:15px}
+#steps li+li{margin-top:13px}
+#steps li::marker{color:var(--gold);font-family:var(--serif)}
+aside a{display:block;text-align:center;padding:9px 6px;font-size:14px}
+aside a+a{color:var(--gold);margin-top:6px}
+#ending{color:#faeac6;font:600 23px/1.65 var(--serif);text-wrap:balance}
+.source,footer{font-size:13px;color:#a0b4aa}
+.source{margin:16px 0 30px}
+.source a,.source button,details a{color:#e1c289}
+#source{margin-left:12px}
+details{border:1px solid #c2b58a46;border-radius:12px;margin:20px 0 42px;padding:0 22px}
+summary{justify-content:space-between;cursor:pointer;padding:17px 0;font-weight:550}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"展开 ＋";font-size:14px;color:var(--gold)}
+details[open] summary:after{content:"收起 －"}
+#copyText{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;color:#dbe4de;line-height:1.85}
+details .actions{margin:18px 0 22px;font-size:14px}
+footer{border-top:1px solid var(--hair);padding:26px 0 calc(28px + env(safe-area-inset-bottom))}
+footer .wrap{justify-content:space-between;flex-wrap:wrap}
+footer span{color:var(--gold);letter-spacing:.05em}
+dialog{padding:0;border:1px solid var(--hair);background:var(--ink);color:var(--paper);border-radius:14px;width:min(860px,96vw);height:93vh;height:93dvh;max-width:100%;max-height:100%;overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#000b}
+html:has(dialog[open]){overflow:hidden}
+.viewbar{justify-content:space-between;font-size:14px;gap:16px;padding:8px 17px}
+.viewbar button,.viewbar a{min-height:42px;display:inline-flex;align-items:center;color:var(--gold)}
+.viewbar button:last-child{font-size:25px;padding:0 6px;color:#f8eed8}
+.viewbar strong{margin-right:auto}
+#photo{flex:1;overflow:auto;overscroll-behavior:contain;background:#05100e}
+#photo img{display:block;width:100%;height:auto;margin:auto}
+#photo.wide img{width:165%;max-width:2100px}
+#photoError{padding:20px;text-align:center}
+dialog>p{padding:9px 12px calc(9px + env(safe-area-inset-bottom));text-align:center;color:var(--muted);font-size:13px}
+#toast{position:fixed;z-index:5;bottom:max(24px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);padding:11px 17px;font-size:14px;background:#fbefd2;color:var(--ink);border-radius:10px;box-shadow:0 6px 35px #030c0877;max-width:90vw;width:max-content}
+
+@media(max-width:900px){
+ .content{grid-template-columns:minmax(0,1fr) 260px;gap:5%}
+ aside{padding:18px}
+ .hero{padding:36px 0}
+ #cover{width:65%;right:-10%}
+ #deck{max-width:55%;font-size:16px}
+ h1{margin:18px 0}
+ .issue time{font-size:38px}
+}
+@media(max-width:700px){
+ .wrap{width:90%}
+ .nav{gap:15px;height:64px;font-size:13px}
+ .brand{font-size:18px;gap:7px}
+ .brand img{width:34px;height:34px}
+ .register{padding:7px 11px}
+ .row{gap:5px;min-height:65px}
+ .row em{display:none}
+ .row strong{font-size:17px}
+ .pager{gap:1px}
+ .pager select{font-size:14px;padding:4px 7px}
+ .hero{padding:26px 0}
+ #cover{width:68%;right:-11%;top:-5%;transform:none;mask-image:linear-gradient(to left,black 50%,transparent)}
+ .hero:after{background:linear-gradient(to top,var(--ink) 28%,transparent 59%)}
+ .issue{gap:11px}
+ .issue span{font-size:12px}
+ .issue time{font-size:30px}
+ h1{font-size:clamp(30px,8.4vw,44px);text-shadow:0 2px 12px #001009;line-height:1.32;margin:22px 0}
+ #deck{max-width:none;line-height:1.75}
+ .actions{margin-top:20px;gap:9px}
+ .hero .button{flex:auto;padding:10px 8px;gap:6px}
+ #stats{padding:18px 0;gap:0}
+ #stats>div{padding-inline:2px}
+ dt{font-size:clamp(18px,4.8vw,24px)}
+ dd{font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+ .content{display:flex;flex-direction:column;gap:0;margin-top:28px}
+ .content>*,aside{width:100%}
+ h2{font-size:22px}
+ h2 small{font-size:19px;margin-right:12px}
+ h3{font-size:16px;margin:16px 0 5px}
+ #sections p{line-height:1.85}
+ #sections section{padding-bottom:22px;margin-bottom:22px}
+ #ending{font-size:20px}
+ aside{position:static;margin-bottom:30px;padding:20px}
+ details{padding:0 14px;margin-bottom:24px}
+ dialog{border:0;width:100vw;height:100vh;height:100dvh;border-radius:0}
+ .viewbar{padding-top:calc(8px + env(safe-area-inset-top))}
+ footer .wrap{gap:8px}
+}
+@media(max-width:450px){
+ .nav{gap:12px}
+ .brand{letter-spacing:0}
+ .nav .home{display:none}
+ .nav .register{padding-inline:9px}
+ #stats:has(>div:nth-child(5)) dd{font-size:11px}
+}
+@media(max-width:370px){
+ .nav{gap:10px;font-size:12px}
+ .brand{font-size:16px}
+ .brand img{width:28px;height:28px}
+ .row strong{font-size:16px;letter-spacing:0}
+ .pager button{min-width:32px}
+ .hero .button{font-size:13px;padding-inline:5px}
+ .viewbar{gap:11px;padding-inline:13px}
+}
+</style>
+</head>
+<body>
+<header>
+<nav class="wrap nav" aria-label="主导航">
+  <a class="brand" href="../index.html"><img src="../brand.jpg" alt="">终南集</a>
+  <a class="home" href="../index.html">首页</a>
+  <a href="../index.html#prices">模型报价</a>
+  <a href="../guide/index.html">API 接入</a>
+  <a class="register" href="https://www.znyhai.com/zh-CN/login" target="_blank" rel="noopener">注册体验</a>
+</nav>
+</header>
+<main class="wrap">
+<div class="row">
+  <strong>每日更新<em lang="en">DAILY BRIEF</em></strong>
+  <nav class="pager" aria-label="按日期查阅" hidden>
+    <button id="prev" aria-label="上一期" title="上一期">←</button>
+    <select id="archive" aria-label="选择更新日期"></select>
+    <button id="next" aria-label="下一期" title="下一期">→</button>
+  </nav>
+</div>
+<p id="warning" role="status">正在载入更新…</p>
+<noscript><p>请在浏览器中启用 JavaScript，或到 <a href="https://www.znyhai.com/zh-CN/home">终南集官网</a> 查看公告。</p></noscript>
+<article hidden>
+  <div class="hero">
+    <img id="cover" alt="" fetchpriority="high" width="1080" height="1080">
+    <div class="issue"><time id="date"></time><span id="number"></span></div>
+    <h1 aria-live="polite"></h1>
+    <p id="deck"></p>
+    <div class="actions">
+      <button class="button primary" id="poster" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.6"/><path d="m3 17 5-5 4 4 4-5 5 6"/></svg>查看长图
+      </button>
+      <button class="button" id="copy">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/></svg>复制朋友圈文案
+      </button>
+    </div>
+  </div>
+  <dl id="stats" aria-label="本期要点"></dl>
+  <div class="content">
+    <div>
+      <div id="sections"></div>
+      <p id="ending"></p>
+      <div class="source">内容整理自 <a href="https://www.znyhai.com/zh-CN/home" target="_blank" rel="noopener">终南集官网系统公告 ↗</a>
+        <button id="source" aria-haspopup="dialog" hidden>查看公告原图</button>
+      </div>
+      <details id="caption">
+        <summary>朋友圈文案</summary>
+        <p id="copyText" tabindex="-1"></p>
+        <div class="actions">
+          <button class="button primary" id="copyAgain">复制文案</button>
+          <a id="textFile" download>下载文本</a>
+        </div>
+      </details>
+    </div>
+    <aside>
+      <h2>跟着试一试</h2>
+      <ol id="steps"></ol>
+      <a class="register" href="https://www.znyhai.com/zh-CN/login" target="_blank" rel="noopener">登录或注册终南集 ↗</a>
+      <a href="../index.html#prices">先查模型报价 →</a>
+    </aside>
+  </div>
+</article>
+</main>
+<footer><div class="wrap">
+  <span>平权时代，AI 的问题交给 AI。</span>
+  <a href="https://www.znyhai.com/" target="_blank" rel="noopener">www.znyhai.com ↗</a>
+</div></footer>
+<dialog id="viewer" aria-labelledby="photoTitle">
+  <div class="viewbar">
+    <strong id="photoTitle"></strong>
+    <button id="zoom" aria-pressed="false">放大</button>
+    <a id="download" download>下载原图</a>
+    <button id="close" aria-label="关闭预览" autofocus>×</button>
+  </div>
+  <div id="photo" tabindex="0">
+    <p id="photoError" role="status" hidden>图片暂时无法加载，请稍后再试。</p>
+    <img id="picture" alt="">
+  </div>
+  <p>微信中可长按图片保存到相册，发朋友圈时配上本期文案。</p>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script src="issues.js"></script>
+<script>
+(() => {
+  'use strict';
+  const $ = s => document.querySelector(s);
+  const make = (tag, text) => {
+    const el = document.createElement(tag);
+    if (text != null) el.textContent = text;
+    return el;
+  };
+  const issues = Array.isArray(window.ZNJ_ISSUES) ? window.ZNJ_ISSUES.filter(item =>
+    item && /^\d{4}-\d\d-\d\d$/.test(item.date) && Array.isArray(item.sections) &&
+    Array.isArray(item.steps) && Array.isArray(item.stats) && typeof item.copy === 'string'
+  ) : [];
+  if (!issues.length) {
+    $('#warning').textContent = '更新暂时无法载入，请刷新页面或访问终南集官网。';
+    return;
+  }
+
+  let timer, issue;
+  const asset = file => './' + issue.date + '/' + file + '?v=' + encodeURIComponent(issue.revision || issue.date);
+  function toast(message) {
+    clearTimeout(timer);
+    $('#toast').textContent = message;
+    $('#toast').hidden = false;
+    timer = setTimeout(() => { $('#toast').hidden = true; }, 3200);
+  }
+  async function copy() {
+    const selected = issue;
+    try {
+      await navigator.clipboard.writeText(selected.copy);
+      if (issue === selected) toast('已复制文案，可以去朋友圈粘贴了');
+    } catch {
+      if (issue !== selected) return;
+      $('#caption').open = true;
+      const el = $('#copyText');
+      el.focus({preventScroll:true});
+      $('#caption').scrollIntoView({block:'start'});
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const selection = window.getSelection();
+      if (selection) {
+        selection.removeAllRanges();
+        selection.addRange(range);
+      }
+      toast('浏览器限制自动复制，请长按文案或按复制快捷键');
+    }
+  }
+  const dialog = $('#viewer');
+  const photo = $('#photo');
+  const image = $('#picture');
+  const zoom = $('#zoom');
+  function magnify(wide) {
+    const old = Math.max(1, image.offsetWidth);
+    const center = (photo.scrollTop + photo.clientHeight/2) / old;
+    photo.classList.toggle('wide', wide);
+    zoom.setAttribute('aria-pressed', String(wide));
+    zoom.textContent = wide ? '适宽' : '放大';
+    photo.scrollTop = Math.max(0, center * image.offsetWidth - photo.clientHeight/2);
+    photo.scrollLeft = (image.offsetWidth - photo.clientWidth)/2;
+  }
+  function preview(original) {
+    const file = original ? 'source.png' : 'poster.jpg';
+    const title = original ? '公告原图' : '本期长图';
+    if (!dialog.showModal) {
+      location.href = asset(file);
+      return;
+    }
+    $('#photoTitle').textContent = title;
+    $('#photoError').hidden = true;
+    $('#download').href = asset(file);
+    $('#download').download = '终南集-' + issue.date + '-' + title + (original ? '.png' : '.jpg');
+    image.alt = issue.date + ' 终南集' + title;
+    image.hidden = false;
+    image.src = asset(file);
+    dialog.showModal();
+    magnify(false);
+    photo.scrollTop = 0;
+  }
+  image.onerror = () => { image.hidden = true; $('#photoError').hidden = false; };
+  $('#poster').onclick = () => preview(false);
+  $('#source').onclick = () => { if (issue.hasSource) preview(true); };
+  zoom.onclick = () => magnify(!photo.classList.contains('wide'));
+  $('#close').onclick = () => dialog.close();
+  dialog.onclick = event => { if (event.target === dialog) dialog.close(); };
+  $('#copy').onclick = $('#copyAgain').onclick = copy;
+  $('#cover').onerror = () => { $('#cover').hidden = true; };
+
+  const archive = $('#archive');
+  for (const item of issues) {
+    const option = make('option', item.date.replaceAll('-', '.'));
+    option.value = item.date;
+    archive.append(option);
+  }
+  $('.pager').hidden = false;
+  archive.onchange = () => { location.hash = archive.value; };
+  $('#prev').onclick = () => { location.hash = issues[archive.selectedIndex + 1].date; };
+  $('#next').onclick = () => { location.hash = issues[archive.selectedIndex - 1].date; };
+  function render() {
+    const hash = location.hash.slice(1);
+    const match = issues.findIndex(item => item.date === hash);
+    const index = Math.max(0, match);
+    issue = issues[index];
+    if (dialog.open) dialog.close();
+    $('#toast').hidden = true;
+    $('#warning').hidden = !hash || match >= 0;
+    $('#warning').textContent = '该日期暂无收录，已为你显示最新一期。';
+    archive.value = issue.date;
+    $('#prev').disabled = index === issues.length - 1;
+    $('#next').disabled = index === 0;
+    document.title = issue.headline.replace(/\n/g,'') + ' · ' + issue.date + ' · 终南集每日更新';
+    $('#date').dateTime = issue.date;
+    $('#date').textContent = issue.date.slice(5).replace('-', '.');
+    $('#number').textContent = issue.number != null ? 'NO. ' + String(issue.number).padStart(2,'0') : issue.date.slice(0,4);
+    $('#cover').hidden = false;
+    $('#cover').src = asset('cover.jpg');
+    $('h1').textContent = issue.headline;
+    $('#deck').textContent = issue.deck;
+    $('#stats').replaceChildren(...issue.stats.map(stat => {
+      const pair = make('div');
+      pair.append(make('dt', stat.value), make('dd', stat.label));
+      return pair;
+    }));
+    $('#sections').replaceChildren(...issue.sections.map((group, i) => {
+      const section = make('section');
+      const heading = make('h2', group.title);
+      heading.prepend(make('small', String(i + 1).padStart(2,'0')));
+      section.append(heading);
+      for (const item of group.items) section.append(make('h3', item.title), make('p', item.text));
+      return section;
+    }));
+    $('#steps').replaceChildren(...issue.steps.map(text => make('li', text)));
+    $('#ending').textContent = issue.ending;
+    $('#caption').open = false;
+    $('#copyText').textContent = issue.copy;
+    $('#textFile').href = asset('copy.txt');
+    $('#textFile').download = '终南集-' + issue.date + '-朋友圈文案.txt';
+    $('#source').hidden = !issue.hasSource;
+    $('article').hidden = false;
+  }
+  addEventListener('hashchange', () => { render(); window.scrollTo(0,0); });
+  render();
+})();
+</script>
+</body>
+</html>

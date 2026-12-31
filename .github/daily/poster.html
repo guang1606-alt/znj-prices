@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#061411;color:#e5e6d8;width:1080px;padding:66px 78px 70px;font:30px/1.47 "PingFang SC","Noto Sans CJK SC",sans-serif;overflow-wrap:anywhere}
+.serif,h1,h2,.word,.end{font-family:"Songti SC","Noto Serif CJK SC","STSong",serif}
+header,footer,.brand,.stats,h2{display:flex;align-items:center}
+header{justify-content:space-between;border-bottom:1.5px solid #847047;padding-bottom:14px;color:#d5bb83;font:22px Arial;letter-spacing:3px}
+header b{font:34px Georgia,serif;letter-spacing:1px}
+#hero{position:relative;isolation:isolate}
+.motto{font-size:30px;letter-spacing:5px;padding:30px 0 48px;color:#dbca9f}
+.date{font:bold 183px/1 Georgia,"Times New Roman",serif;color:#edcb84;letter-spacing:-5px}
+h1{white-space:pre-line;line-height:1.22;letter-spacing:1px;font-weight:900;margin:58px 0 24px;color:#fff7df;text-shadow:0 2px 20px #04110d}
+.deck{max-width:566px;font-size:32px;line-height:1.58;color:#e3d9b9;text-shadow:0 2px 9px #02100c}
+canvas{position:absolute;right:-78px;width:1010px;top:58px;z-index:-2;mask-image:linear-gradient(180deg,transparent,#000 13%,#000 88%,transparent)}
+#hero:after{content:"";position:absolute;inset:0 -78px;z-index:-1;background:radial-gradient(ellipse 640px 490px at 19% 33%,#061411 12%,#061411e0 43%,transparent 85%),linear-gradient(90deg,#061411,transparent 60%)}
+.brand{gap:42px;padding:14px 0 48px;align-items:flex-end;min-height:505px}
+.word{font-size:96px;letter-spacing:3px;font-weight:900;line-height:1.3}
+.domain{font:36px/1.4 Georgia,serif;color:#e1c586;letter-spacing:2px}
+.brand aside{align-self:flex-end;border-left:2px solid #937841;padding-left:24px;font-size:26px;letter-spacing:3px;margin-bottom:20px}
+.brand aside b{display:block;font:20px/2 Georgia;letter-spacing:5px;color:#d8b679}
+.stats{align-items:start;border-top:1px solid #a28a52;padding:32px 0 34px;gap:16px;color:#c4c9bb;font-size:24px}
+.stats div{flex:1}
+.stats b{display:block;font:bold 44px/1.36 Georgia,"Noto Serif CJK SC",serif;color:#e6c688;white-space:nowrap}
+section,.steps,.end,footer{border-top:1px solid #655b3d;padding:33px 0 36px}
+h2{font-size:44px;line-height:1.4;color:#e4c78c;font-weight:600;gap:24px}
+h2 span{font:24px Georgia;letter-spacing:3px;border-bottom:1px solid #9c8044;padding-bottom:4px}
+article{position:relative;margin-top:21px;padding-left:28px}
+article:before{content:"";position:absolute;left:0;top:17px;transform:rotate(45deg);width:8px;height:8px;background:#caa770}
+article strong{display:block;font-weight:600;font-size:32px;line-height:1.46;color:#f4efd9}
+article p{color:#c7d0c4;margin-top:3px}
+.steps div{display:flex;align-items:baseline;gap:18px;margin-top:18px}
+.steps i{border:1px solid #ab945d;width:38px;flex:none;height:38px;text-align:center;line-height:35px;font-size:23px;font-style:normal;border-radius:50%;color:#dabc7c}
+.end{padding:42px 0;font-size:41px;line-height:1.52;color:#ead3a4;font-weight:700}
+footer{padding:44px 0 0;align-items:flex-start;gap:24px}
+footer>img{border-radius:50%;width:95px;height:95px;margin:0}
+footer main{font-size:32px;line-height:1.6}
+footer p{font-size:25px;color:#c7cabb;margin:15px 0 0}
+footer aside{margin-left:auto;text-align:center;font-size:24px;color:#d5bd8a}
+aside img{display:block;width:196px;height:196px;margin-bottom:10px;image-rendering:pixelated}
+</style>
+<header>PRODUCT UPDATE　·　@@DATE@@<b>NO.@@NUMBER@@</b></header>
+<div id="hero">
+<canvas width="1080" height="1080"></canvas>
+<div class="motto serif">平权时代　／　AI 的问题，交给 AI</div>
+<div class="date">@@DAY@@</div>
+<h1 style="font-size:@@SIZE@@px">@@TITLE@@</h1>
+<div class="deck">@@DECK@@</div>
+<div class="brand"><div><div class="word">终南集</div><div class="domain">www.znyhai.com</div></div><aside><b>ZHONGNANJI</b>人工智能聚合平台</aside></div>
+</div>
+<div class="stats">@@STATS@@</div>
+@@SECTIONS@@
+<div class="steps"><h2>今天，试一试</h2>@@STEPS@@</div>
+<div class="end">@@ENDING@@</div>
+<footer>
+<img src="@@BRAND@@" alt=""><main>终南集人工智能聚合平台<div class="domain">www.znyhai.com</div><p>平权时代，AI 的问题交给 AI。</p><p>据终南集 @@DATE@@ 产品公告整理</p></main>
+<aside><img id="contact" src="@@CONTACT@@" alt="">微信咨询</aside>
+</footer>
+</html>
