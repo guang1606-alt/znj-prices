@@ -158,6 +158,131 @@ dialog>p{padding:9px 12px calc(9px + env(safe-area-inset-bottom));text-align:cen
  .hero .button{font-size:13px;padding-inline:5px}
  .viewbar{gap:11px;padding-inline:13px}
 }
+.znLang,header .znLang,#landing .znLang,#scrollArt .znLang{display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;border:1px solid #bda06999;background:#0a322b;color:#ffe0a4;font:600 13px/1.2 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;padding:8px 11px;min-height:36px;border-radius:22px;letter-spacing:0;white-space:nowrap;flex:none}
+.znLang:before{content:'';width:16px;height:16px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.4'%3E%3Ccircle cx='10' cy='10' r='9'/%3E%3Cellipse cx='10' cy='10' rx='4' ry='9'/%3E%3Cpath d='M1 10h18'/%3E%3C/svg%3E") center/100% no-repeat}
+.znLang:hover{filter:brightness(1.25)}
+html[lang=en] .calligraphy{font:700 4.2cqw/1.1 Georgia,serif;letter-spacing:-.035em}
+html[lang=en] .calligraphy i{display:none}
+html[lang=en] .sealBox p,html[lang=en] .scrollFolio{letter-spacing:.04em}
+html[lang=en] #landing h1{font:700 clamp(34px,min(5.1vw,8.4vh),79px)/1.05 Georgia,serif;letter-spacing:-.04em}
+html[lang=en] #landing h1 span{font-size:.83em}
+html[lang=en] #landing .zn-kicker{letter-spacing:.05em}
+html[lang=en] #landing .zn-mark{font-family:Georgia,serif;letter-spacing:-.02em}
+html[lang=en] #landing .zn-mark,html[lang=en] .brand{white-space:nowrap}
+html[lang=en] #landing .zn-bar,html[lang=en] .bar,html[lang=en] .nav{letter-spacing:0}
+html[lang=en] #doors span,html[lang=en] #doors small,html[lang=en] #landing .zn-vhead h2,html[lang=en] .adSlide h3,html[lang=en] #filmCredit,html[lang=en] #trackName,html[lang=en] #filmName,html[lang=en] .hero h1{letter-spacing:0;line-height:1.18}
+html[lang=en] #doors span{font-family:Georgia,serif}
+html[lang=en] #doors small{font-family:system-ui,sans-serif}
+html[lang=en] .hero h1 span{margin-right:.2em}
+html[lang=en] .adSlide p{line-height:1.4}
+html[lang=en] .adPitch{letter-spacing:0}
+html[lang=en] .adSlide small b{letter-spacing:.02em}
+html[lang=en] #filmName{font-size:clamp(20px,2vw,28px)}
+html[lang=en] .filmInfo{flex-wrap:wrap}
+html[lang=en] #trackName{overflow-wrap:anywhere}
+html[lang=en] .rateRow{grid-template-columns:1.15fr 1.22fr 1.15fr 1.08fr}
+html[lang=en] .rateRow>span,html[lang=en] .rateRow b{white-space:normal;overflow-wrap:anywhere}
+html[lang=en] .card .bottom,html[lang=en] .actions,html[lang=en] .tools,html[lang=en] .actions>div,html[lang=en] .accessFooter,html[lang=en] .tools>div,html[lang=en] .qrKeep,html[lang=en] .routeTop{flex-wrap:wrap}
+html[lang=en] .route p,html[lang=en] .card,html[lang=en] .support{overflow-wrap:anywhere}
+html[lang=en] #filmToggle[aria-label=Play] path+path,html[lang=en] #filmToggle[aria-label=Pause] path:first-child,html[lang=en] #filmSound[aria-label=Mute] path:last-child,html[lang=en] #filmSound[aria-label=Unmute] path:nth-child(2){display:none}
+html[lang=en] #caption summary:after{content:'Show ＋'}
+html[lang=en] #caption[open] summary:after{content:'Hide −'}
+@media(max-aspect-ratio:5/4){html[lang=en] .calligraphy{font-size:9cqw}}
+@media(max-width:1100px){
+ .zn-out,.userbar,#landing .zn-out{gap:10px}
+ header .bar,header .nav,.zn-bar{flex-wrap:wrap;height:auto}
+ header .bar,header .nav{min-height:66px;padding-block:10px;gap:10px}
+ html[lang=en] #landing .zn-bar nav{gap:5px}
+ html[lang=en] #landing .zn-bar nav a{padding-inline:5px}
+}
+@media(max-width:900px){
+ #landing .zn-bar{padding-top:12px;flex-wrap:wrap;height:auto}
+ #landing .zn-bar nav{width:100%;order:3;justify-content:space-between;gap:4px;margin-top:6px}
+ #landing .zn-bar nav a{padding-inline:0}
+ #landing .zn-out>a:first-child{display:none}
+ .zn-out .znLang,header .znLang,#scrollArt .znLang,#landing .znLang{min-height:34px;padding:7px 9px;font-size:12px}
+ html[lang=en] #landing .zn-bar nav a{padding-inline:0;font-size:13px}
+ html[lang=en] #landing .zn-vhead h2{font-size:22px}
+ html[lang=en] #doors a{gap:8px}
+ html[lang=en] #landing .zn-bar .zn-mark{font-size:20px;gap:6px}
+ html[lang=en] #landing .zn-bar .zn-reg{padding:6px 9px}
+ html[lang=en] #landing .zn-bar .zn-out{gap:5px}
+ html[lang=en] #landing .zn-chapters a{font-size:14px}
+ html[lang=en] #landing .zn-reg,html[lang=en] .login{font-size:12px}
+ html[lang=en] .hero h1{font-size:clamp(22px,4.9vw,38px)}
+ html[lang=en] .userbar .i{display:none}
+}
+@media(max-width:620px){
+ .userbar .znLang:before{display:none}
+ .userbar .znLang{min-height:32px;padding:6px 8px}
+ html[lang=en] #landing .zn-actions a{font-size:13px}
+ html[lang=en] .zn-hot{gap:8px}
+ html[lang=en] #doors small{font-size:11px}
+ html[lang=en] .sceneTools{gap:6px}
+ html[lang=en] .sceneTools button,html[lang=en] #skipScene{font-size:12px;padding:8px 10px}
+ html[lang=en] .zn-cream h2,html[lang=en] .zn-sign{letter-spacing:0}
+ html[lang=en] .brand{font-size:17px;gap:5px}
+ html[lang=en] #categories button{font-size:12px;padding-inline:0}
+ html[lang=en] #regions button{font-size:12px;padding-inline:7px}
+ html[lang=en] .userbar{gap:8px}
+ html[lang=en] #saveCardTitle{font-size:16px;letter-spacing:0}
+ html[lang=en] #saveCardDialog .cardActions{grid-template-columns:repeat(auto-fit,minmax(133px,1fr))}
+ html[lang=en] #saveCardDialog #cardCenter{font-size:17px;letter-spacing:0}
+ html[lang=en] .hero h1 span{display:block}
+ html[lang=en] .zn-hot>span{display:none}
+ html[lang=en] header .nav{gap:10px;justify-content:space-between}
+ html[lang=en] #filmCredit{font-size:13px}
+ html[lang=en] #trackName{font-size:19px}
+ html[lang=en] .adSlide small b{letter-spacing:0}
+ html[lang=en] #trackList strong{font-size:15px}
+}
+@media(max-width:410px){
+ #landing .znLang:before,#scrollArt .znLang:before{display:none}
+ .userbar{gap:7px}
+ html[lang=en] #landing .zn-bar .zn-reg{font-size:11px;padding:6px}
+ html[lang=en] #landing .zn-bar nav a{font-size:12px}
+ html[lang=en] #landing .zn-actions a{font-size:12px}
+ html[lang=en] #landing .zn-kicker{font-size:11px}
+ html[lang=en] #landing .zn-vhead h2{font-size:20px}
+ html[lang=en] .adSlide a{font-size:13px;padding-inline:11px}
+ html[lang=en] #landing #makeWork.studioLink{font-size:12px;padding-inline:8px}
+ html[lang=en] #doors a{padding-left:9px;padding-right:9px}
+ html[lang=en] #doors span{font-size:17px}
+ html[lang=en] .sceneTools button,html[lang=en] #scrollArt .znLang{padding-inline:8px}
+}
+@media(max-width:360px){
+ #scrollArt .sceneTools{gap:4px;left:2vw}
+ #scrollArt .sceneTools button,#scrollArt .sceneTools .znLang,#scrollArt #skipScene{padding-inline:8px;font-size:11px}
+ html[lang=en] #landing .zn-bar .zn-mark{font-size:17px}
+ html[lang=en] .zn-mark img{width:30px;height:30px}
+ html[lang=en] #landing .zn-bar .zn-out{gap:4px}
+ html[lang=en] #landing .zn-bar nav a{font-size:11px}
+ html[lang=en] .adSlide svg{width:62px}
+ html[lang=en] .adPitch{font-size:12px;padding:0 6px}
+ html[lang=en] #doors i{display:none}
+ html[lang=en] #doors span{grid-column:2/4}
+ html[lang=en] #doors a{gap:5px}
+}
+header .bar>.znLang{margin-left:14px}
+@media(max-width:960px){
+ html[lang=en] #categories{gap:0;justify-content:space-between}
+ header .bar>.znLang{margin-left:0}
+}
+@media(max-width:650px){
+ .wrap.bar>.znLang{order:1;margin-left:auto}
+ .wrap.bar>.userbar{order:2;flex-basis:100%;justify-content:space-between;padding-block:2px;gap:10px}
+ .wrap.bar .brand{min-height:42px}
+ header .bar:not(.wrap),header .nav{position:relative;display:flex;align-items:center;height:auto;justify-content:space-between;min-height:90px;padding-top:56px;gap:6px}
+ header .bar:not(.wrap) .brand,header .nav .brand{position:absolute;top:8px;left:0;min-height:36px;margin:0}
+ header .bar:not(.wrap) .znLang,header .nav .znLang{position:absolute;top:9px;right:0;margin:0}
+ html[lang=en] #categories{display:flex;gap:1px;justify-content:space-between;margin-inline:0}
+ html[lang=en] #categories button{flex-direction:column;min-height:54px;gap:5px}
+}
+@media(max-width:360px){
+ html[lang=en] #categories button{font-size:11px}
+ html[lang=en] #regions button{font-size:11px;padding-inline:3px}
+}
+
 </style>
 </head>
 <body>
@@ -270,7 +395,7 @@ dialog>p{padding:9px 12px calc(9px + env(safe-area-inset-bottom));text-align:cen
   async function copy() {
     const selected = issue;
     try {
-      await navigator.clipboard.writeText(selected.copy);
+      await navigator.clipboard.writeText($('#copyText').textContent);
       if (issue === selected) toast('已复制文案，可以去朋友圈粘贴了');
     } catch {
       if (issue !== selected) return;
@@ -384,5 +509,564 @@ dialog>p{padding:9px 12px calc(9px + env(safe-area-inset-bottom));text-align:cen
   render();
 })();
 </script>
-</body>
+<script>;(()=>{
+ const EN=Object.create(null),EN_RULES=[];
+ // The opening scroll and the four entrances to the gallery and tools.
+Object.assign(EN,{
+ '终南集':'Zhongnanji',
+ '终南集 · AI 模型服务中心':'Zhongnanji · AI Model Hub',
+ '终南集 AI 模型服务中心':'Zhongnanji AI Model Hub',
+ '终南集数字长卷':'Zhongnanji’s animated scroll',
+ '青山、虹桥与两岸熙攘的市集':'Green mountains, an arched bridge and a busy market on both riverbanks',
+ '平权':'For all',
+ '人工智能聚合平台':'All-in-one AI platform',
+ '点击进入首页':'Enter',
+ '跳过动画　→':'Skip →',
+ '有声观看':'Sound on',
+ '关闭声音':'Sound off',
+ '重试声音':'Retry sound',
+ '暂停画卷':'Pause',
+ '继续画卷':'Resume',
+ '直达工具官网　www.znyhai.com ↗':'AI tools · www.znyhai.com ↗',
+ '算力':'Compute','教育':'Education','课堂':'Classroom','备课':'Lesson prep','大模型':'AI models',
+ '数字人':'Avatars','推理':'Reasoning','智能体':'Agents','编程':'Code','短片':'Short films',
+ '文创':'Arts','知识库':'Knowledge','电商':'E-commerce','教案':'Lesson plans','分镜':'Storyboards',
+ '剪辑':'Editing','研学':'Field trips','数据':'Data','图像':'Image','配音':'Voiceover','课程':'Courses',
+ '设计':'Design','智慧校园':'Smart campus',
+ '终南集首页':'Zhongnanji home',
+ '首页服务':'Main menu',
+ '模型报价':'Pricing',
+ '每日更新':'Updates',
+ 'API 接入':'API guide',
+ '实用课程 ↗':'Tutorials ↗',
+ '终南集官网 ↗':'Main site ↗',
+ '登录 / 注册':'Sign in / Join',
+ '终南集　人工智能聚合平台':'Zhongnanji · All-in-one AI platform',
+ '平权时代，':'AI for everyone.',
+ 'AI 的问题交给 AI':'Let AI do the work.',
+ '平权时代，AI 的问题交给 AI':'AI for everyone. Let AI do the work.',
+ '去官网创作 ↗':'Start creating ↗',
+ '查询模型报价':'Check prices',
+ '播放首页动画':'Play the intro',
+ '播放动画':'Play intro',
+ '作品与创作工具':'Showcase and creative tools',
+ '视频作品':'Films',
+ '看短片与动画':'Shorts & animation',
+ '音频作品':'Music',
+ '听用户创作的歌':'Original songs',
+ 'AI 应用':'AI apps',
+ '去官网挑选应用':'Browse apps',
+ 'Skill 市场':'Skills',
+ '去官网找技能':'Browse skills',
+ '快速查价':'Quick prices',
+ '可灵':'Kling','千问':'Qwen','豆包':'Doubao',
+ '保存网站二维码':'Save QR code',
+ '下次扫码，直接找到终南集':'Scan to return to Zhongnanji.',
+ '一键下载 ↓':'Download ↓',
+ '微信客服 ↗':'WeChat ↗',
+ '终南集产品更新':'What’s new at Zhongnanji',
+ '查看往期公告，保存长图与朋友圈文案。':'Browse past updates and save posts for WeChat Moments.',
+ '查看本期':'Read more',
+ '换台设备，进度还在':'Switch devices, keep your progress',
+ '电脑上提交的那段视频还在生成？出门后，用手机打开原会话接着看。':'Started a video on your computer? Open the same chat on your phone to check its progress.',
+ '终南集官网 · 创作工具':'Zhongnanji · Creative tools',
+ '你想先做哪件事？':'Where would you like to start?',
+ '01　/　AI 应用':'01 / AI apps',
+ '用商品图做换装视频':'Turn product photos into a fashion reel',
+ '准备好服装、模特和场景图，到官网选择换装节奏和时长，制作竖屏展示视频。':'Bring photos of the outfits, model and setting. Choose the pace and length of your vertical video.',
+ '打开服装展示应用 ↗':'Open the fashion app ↗',
+ '02　/　Skill 市场':'02 / Skills',
+ '为短片写配乐提示词':'Write a prompt for a film score',
+ '在市场搜索「背景音乐生成」，用曲风、情绪和速度描述你想要的声音。':'Find the background music skill and describe the genre, mood and tempo you want.',
+ '去官网找 Skill ↗':'Browse skills ↗',
+ '03　/　API 接入':'03 / API access',
+ '把模型接到常用软件':'Use AI in your favorite apps',
+ '选好工具，按步骤填写接口地址，使用自己的密钥测试。调用费用以官网账单为准。':'Choose your app, enter the API endpoint and test with your own key. Check your account for actual charges.',
+ '打开 API 教程 →':'Read the API guide →',
+ '终南集　·　平权时代，AI 的问题交给 AI':'Zhongnanji · AI for everyone. Let AI do the work.',
+ '官网服务':'Site services',
+ 'AI 应用超市 ↗':'AI apps ↗',
+ 'Skill 市场 ↗':'Skills ↗',
+ '咨询客服':'Contact support'
+});
+
+Object.assign(EN,{
+ '用户作品展':'Showcase',
+ '去官网做视频 ↗':'Create video ↗',
+ '去官网做音乐 ↗':'Make music ↗',
+ '作品类型':'Media type','视频':'Video','音频':'Audio',
+ '播放选中作品':'Play selected film','播放':'Play','暂停':'Pause',
+ '影片播放进度':'Video position','静音':'Mute','取消静音':'Unmute',
+ '全屏':'Full screen','退出全屏':'Exit full screen',
+ '视频暂时没有加载成功':'Couldn’t load the video.',
+ '重新加载':'Try again','分享作品':'Share','下一部 →':'Next →',
+ '放映单':'Films','选择作品':'Choose a film','下载 MP3':'Download MP3',
+ '播放进度':'Playback position','上一首':'Previous track','下一首':'Next track',
+ '音频加载失败':'Couldn’t load the audio.','打开音频文件 ↗':'Open audio file ↗',
+ '曲目单':'Tracks','选择曲目':'Choose a track',
+ '重看开场《数字入画》':'Replay the opening scroll',
+ '试算视频费用 →':'Estimate video costs →',
+ '试算音频费用 →':'Estimate audio costs →',
+ '去官网看更多作品 ↗':'Explore more work ↗',
+ '暂时无法读取作品列表，请刷新页面。':'Couldn’t load the showcase. Refresh the page to try again.',
+ '已复制这部作品的链接':'Link copied.',
+ '手动复制作品链接':'Copy this link',
+ '正在加载影片…':'Loading video…','正在加载音频…':'Loading audio…',
+ '轻触播放键观看':'Tap play to watch.','轻触播放键收听':'Tap play to listen.',
+ '正在缓冲…':'Buffering…',
+ '已播完，可重看或选择下一部':'Replay or choose another film.',
+ '已播完，可重听或选择下一首':'Replay or choose another track.',
+ '当前浏览器无法切换全屏，请在系统浏览器中打开。':'For full screen, open this page in your device’s default browser.',
+ '未找到该作品，已显示第一首歌':'Track not found. Showing the first song.',
+ '未找到该作品，已显示首部影片':'Film not found. Showing the first film.',
+ '陈彬导演作品':'Directed by Chen Bin',
+ '雪中见龙':'A Dragon in the Snow','东方奇幻':'Chinese fantasy',
+ '白衣女子踏雪而来。风雪里，一条黑龙低下了头。':'A woman in white walks through the snow. In the blizzard, a black dragon bows its head.',
+ 'AI 星光':'AI Starlight','城市动画':'Urban animation',
+ '从夜色里的奔跑，到那间点亮整座城市的创作室。':'A run through the night leads to a studio that lights up the whole city.',
+ 'PROJECT ECHO':'PROJECT ECHO','太空科幻':'Sci-fi',
+ '漂泊在太空的巨轮上，一盒旧磁带牵出一场冒险。':'Aboard a vast ship adrift in space, an old cassette sets an adventure in motion.',
+ '海的笛声':'The Flute of the Sea','海岸奇遇':'Coastal fantasy',
+ '少年在船上吹响笛子。海面之下，另一个世界正在苏醒。':'A boy plays his flute aboard a boat. Beneath the waves, another world awakens.',
+ '暗潮':'Undertow','海上冒险':'Sea adventure',
+ '暴雨里的帆船忽然失去平衡。黑暗中，巨大的触手攀上甲板。':'A sailboat lurches in the downpour. In the dark, giant tentacles curl over the deck.',
+ '二零二七，一起一起':'2027, All Together',
+ '二零二七，好运开机':'2027, Luck Starts Here',
+ '长安走多远心都回来':'My Heart Returns to Chang’an',
+ '城墙根':'By the City Wall','到哪咧':'Where Are You Now?','少年强':'Strong Youth'
+});
+for(const title of ['雪中见龙','AI 星光','PROJECT ECHO','海的笛声','暗潮']){
+ EN[title+' · 陈彬导演作品']=EN[title]+' · '+EN['陈彬导演作品'];
+ EN['播放《'+title+'》']='Play '+EN[title];
+}
+for(const title of ['二零二七，一起一起','二零二七，好运开机','长安走多远心都回来','城墙根','到哪咧','少年强']){
+ EN['播放《'+title+'》']='Play '+EN[title];
+ EN['暂停《'+title+'》']='Pause '+EN[title];
+ EN['下载《'+title+'》MP3']='Download '+EN[title]+' as MP3';
+}
+EN_RULES.push(
+ [/^曲目\s+(\d+)\s*\/\s*终南集$/g,'Track $1 / Zhongnanji'],
+ [/^曲目\s+(\d+)$/g,'Track $1'],
+ [/^东方奇幻\s+(\/\s+)?(\d+:\d+)$/g,'Chinese fantasy $1$2'],
+ [/^城市动画\s+(\/\s+)?(\d+:\d+)$/g,'Urban animation $1$2'],
+ [/^太空科幻\s+(\/\s+)?(\d+:\d+)$/g,'Sci-fi $1$2'],
+ [/^海岸奇遇\s+(\/\s+)?(\d+:\d+)$/g,'Coastal fantasy $1$2'],
+ [/^海上冒险\s+(\/\s+)?(\d+:\d+)$/g,'Sea adventure $1$2']
+);
+
+Object.assign(EN,{
+ '广告':'Ad','轮播':'Carousel',
+ '上一条广告':'Previous ad','下一条广告':'Next ad',
+ '开始轮播':'Start slideshow','暂停轮播':'Pause slideshow',
+ '我要投广告':'Advertise here',
+ '终南集 · AI 应用超市':'Zhongnanji · AI apps',
+ '新款上架，先做一条换装视频':'Show off your new collection',
+ '准备好模特、服装和场景图，在应用超市找「服装卡点展示」。':'Use the fashion app to turn photos of your model, outfits and setting into a reel.',
+ '逛应用超市 ↗':'Browse apps ↗',
+ '终南集 · Skill 市场':'Zhongnanji · Skills',
+ '有了剧本，下一镜怎么拍？':'Got a script? Plan your next shot.',
+ '查找「导演Skill短剧弹性拆镜」，按剧情节奏安排镜头。':'Use the shot planning skill to match each scene to the pace of your story.',
+ '找分镜技能 ↗':'Find skills ↗',
+ '终南集 · Suno 音乐':'Zhongnanji · Suno',
+ '为下一部短片写首歌':'Write a song for your next film',
+ '从一句歌词和一种曲风开始，去音乐创作页试试。':'Start with a line of lyrics and a musical style. Try it in the music studio.',
+ '去做音乐 ↗':'Make music ↗',
+ '广告投放咨询':'Advertise with us',
+ '终南集微信客服二维码':'Zhongnanji WeChat support QR code',
+ '让更多人看到你的品牌':'Reach a wider audience',
+ '可在首页、报价页或作品区轮播展示产品、服务和活动。':'Promote a product, service or event in rotating ads on the home page, pricing page or showcase.',
+ '用微信扫码或长按识别，告诉客服你想推广的内容、展示位置和日期。':'Scan the code in WeChat or press and hold it. Tell us what you’re promoting, where and when.',
+ '保存客服二维码 ↓':'Save WeChat QR code ↓',
+ '可以这样问':'Sample message',
+ '价格、排期和素材要求由客服确认。':'Our team will confirm pricing, dates and artwork requirements.'
+});
+for(const [zh,en] of [['首页','home page'],['作品区','showcase'],['报价页','pricing page'],['首页、报价页或作品区','home page, pricing page or showcase']]){
+ EN['本次浏览关闭'+zh+'广告']='Hide ads on the '+en+' for this visit';
+ EN[zh+'广告轮播']='Rotating ads on the '+en;
+ EN['我想在终南集'+zh+'投广告，推广新品。请问近期有哪些档期？费用怎么算？需要提供什么素材？']='I’d like to advertise a new product on the Zhongnanji '+en+'. What dates are available, how much does it cost and what materials do you need?';
+}
+
+Object.assign(EN,{
+ '终南集 · 入画邀请函':'Zhongnanji · Invitation',
+ '关闭邀请函':'Close invitation',
+ '终南集山水邀请函，扫码观看数字入画开场并进入首页':'Zhongnanji invitation. Scan to watch the animated scroll and visit the home page.',
+ '打开终南集工具官网 www.znyhai.com':'Open Zhongnanji tools at www.znyhai.com',
+ '打开工具官网 www.znyhai.com':'Open AI tools at www.znyhai.com',
+ '进入终南集服务中心':'Open the Zhongnanji service center',
+ '邀请函暂时无法显示':'Couldn’t load the invitation.',
+ '进入服务链接':'Open service center',
+ '微信里长按邀请函':'In WeChat, press and hold the invitation',
+ '，选择「保存图片」。iPhone 也可打开原图，点系统分享按钮，选择「存储图像」。':', then tap “Save Image”. On iPhone, open the original image and tap Share, then Save Image.',
+ '下载原图':'Download image','分享图片':'Share image',
+ '下载电脑可点击版 PDF ↓':'Download clickable PDF ↓',
+ '打开原图 ↗':'View image ↗',
+ '点击右上角网址前往工具官网。转发给电脑用户时，请下载带链接的 PDF。':'Click the address at the top right to open the AI tools. To share the invitation with desktop users, download the PDF with clickable links.',
+ '电脑可点击版 PDF ↓':'Clickable PDF ↓',
+ '当前浏览器无法直接分享图片。请长按图片或下载原图，再从相册或文件中分享。':'This browser can’t share images directly. Save the image first, then share it from Photos or Files.',
+ '请检查网络后重试，或单独打开原图。':'Check your connection and try again, or open the image separately.',
+ '正在加载邀请函…':'Loading invitation…',
+ '若打开了图片，请长按保存。若浏览器开始下载，请在下载列表中查看。':'If the image opens, press and hold to save it. Otherwise, check your downloads.',
+ '正在准备图片，请稍后再点「分享图片」，也可以长按保存。':'Preparing the image. Tap Share image again in a moment, or press and hold to save it.',
+ '请在所选应用或相册中确认。':'Check the selected app or your photo library.',
+ '已取消分享。':'Sharing canceled.',
+ '未能调起分享。请长按图片或下载原图。':'Couldn’t open sharing options. Press and hold the image or download it.'
+});
+
+// API setup and daily brief. Keep original Chinese text as keys for reversible UI translation.
+Object.assign(EN,{
+  "API 接入教程 · 终南集 AI 模型服务中心": "API setup guide · Zhongnanji AI Model Center",
+  "终南集": "Zhongnanji",
+  "实用课程 ↗": "Tutorials ↗",
+  "← 返回报价查询": "← Back to pricing",
+  "平权时代，AI 的问题交给 AI": "AI for everyone. Let AI handle the questions.",
+  "API 接入教程": "API setup guide",
+  "查看原版 PDF": "View PDF (Chinese)",
+  "下载 PDF ↓": "Download PDF ↓",
+  "你在电脑上用哪款 AI 工具？": "Which AI tool do you use?",
+  "全部工具 ↓": "All tools ↓",
+  "搜索软件，如 Codex、Cursor": "Search for Codex, Cursor…",
+  "搜索 AI 工具或软件版本": "Find an AI tool or version",
+  "清除": "Clear",
+  "接入方式对照表": "Compare setup methods",
+  "每款工具任选一种接入方式，点击即可查看步骤。Windows 10 / 11 可优先选「助手」。": "Choose a method to see the steps for your tool. On Windows 10 or 11, try the assistant first.",
+  "各款工具的接入方式": "Setup methods for each tool",
+  "电脑上的 AI 工具": "Desktop tool",
+  "连接助手": "Assistant",
+  "接入文件": "Setup file",
+  "Codex 桌面版": "Codex Desktop",
+  "助手": "Assistant",
+  "文件": "File",
+  "Codex 命令行版": "Codex CLI",
+  "Claude 桌面版": "Claude Desktop",
+  "Codex 桌面版，助手": "Codex Desktop, Assistant",
+  "Codex 桌面版，文件": "Codex Desktop, File",
+  "WorkBuddy，助手": "WorkBuddy, Assistant",
+  "Codex 命令行版，助手": "Codex CLI, Assistant",
+  "Codex 命令行版，文件": "Codex CLI, File",
+  "Codex 命令行版，MCP": "Codex CLI, MCP",
+  "Claude Code，助手": "Claude Code, Assistant",
+  "Claude Code，文件": "Claude Code, File",
+  "Claude 桌面版，助手": "Claude Desktop, Assistant",
+  "Claude 桌面版，MCP": "Claude Desktop, MCP",
+  "OpenCode，助手": "OpenCode, Assistant",
+  "ZCode，助手": "ZCode, Assistant",
+  "DeepSeek Harness，助手": "DeepSeek Harness, Assistant",
+  "Cursor，文件": "Cursor, File",
+  "Windsurf，文件": "Windsurf, File",
+  "Cline，文件": "Cline, File",
+  "Trae，文件": "Trae, File",
+  "“—” 表示本教程未列出这种方式。实际可选项以软件版本、操作系统及终南集接入页为准。": "A dash means this guide does not cover that method. Availability depends on your app version, operating system and the options on the Zhongnanji setup page.",
+  "打开本地接入 ↗": "Local setup ↗",
+  "在 Windows 10 / 11 上，选择「CLI 一键接入」并下载连接助手。打开后，只勾选要接入的软件。核对网页确认码后授权，再打开软件新建对话。": "On Windows 10 or 11, select “One-click CLI setup” and download the connection assistant. Open it and select only the apps you want to connect. Check the code on the website before you authorize access. Open your app and start a new chat.",
+  "如果网页提示需要充值记录，请先确认费用。": "If the site requires a previous top-up, check the cost before proceeding.",
+  "重新选择工具或接入方式 ↑": "Change tool or method ↑",
+  "MCP 接入": "MCP setup",
+  "打开 MCP 配置 ↗": "MCP settings ↗",
+  "登录后选择「远程直连」，创建": "Sign in, select “Direct remote connection” and create a",
+  "MCP 专用密钥": "dedicated MCP key",
+  "。在「客户端一键配置」中选择你的软件，把配置复制到软件的 MCP 设置中，重新加载。": ". Under “One-click client setup”, choose your app. Copy the configuration into its MCP settings and reload the app.",
+  "普通 API 密钥无法用于 MCP 连接。": "An ordinary API key does not work for MCP.",
+  "用接入文件连接终南集": "Connect using a file",
+  "重新选工具 ↑": "Change tool ↑",
+  "以下四步仅适用于选择「文件」的用户。请在电脑上使用能读写文件、联网和运行命令的 AI 工具。": "Follow these four steps if you chose “File”. Use a desktop AI tool that can read and write files, go online and run commands.",
+  "接入文件操作步骤": "File setup steps",
+  "选工具": "Tool",
+  "拿文件": "File",
+  "发给 AI": "Send",
+  "填密钥": "Key",
+  "查连接": "Test",
+  "登录终南集，准备接入文件": "Sign in and get the setup file",
+  "首次使用可先": "New here? ",
+  "注册终南集 ↗": "Sign up ↗",
+  "，在登录页点击「创建账号」。已有账号请打开": " by choosing “Create account” on the sign-in page. Already registered? Open",
+  "终南集「工具与 Skill」接入页 ↗": "Zhongnanji Tools & Skills ↗",
+  "，登录后保留这个网页。": ", sign in and keep that page open.",
+  "把配套文件": "Download",
+  "下载到电脑。它是给 AI 看的说明书，无需打开或修改。": " to your computer. It contains instructions for your AI tool. Leave it as is.",
+  "下载 SKILL.md": "Download SKILL.md",
+  "请启用 JavaScript 后下载配套文件。": "Enable JavaScript to download the setup file.",
+  "把文件和第一段话一起发给 AI": "Send the file with the first prompt",
+  "在电脑上新建一个名为「终南集」的空文件夹，在 AI 工具中选择「打开文件夹」，选中它。": "Create an empty folder named “Zhongnanji”. In your AI tool, choose “Open Folder” and select it.",
+  "把": "Drag",
+  "拖进对话框，或点「＋」添加文件。": " into the chat or click “+” to attach it.",
+  "复制下面这段话，和文件一起发送。": "Copy the prompt below and send it with the file.",
+  "选择工具": "Choose tool",
+  "通用路径": "Default path",
+  "第一段 · 发给 AI": "Prompt 1",
+  "复制第一段话": "Copy the first prompt",
+  "复制": "Copy",
+  "请把附件原样保存到当前项目的": "Save the attached file unchanged in this project at",
+  "。在项目根目录准备 .env 文件，缺少 API_KEY 时新增一行“API_KEY=”（不带引号）。把 .env 加入 .gitignore。保留已有内容，不改默认模型。暂不联网。完成后告诉我在哪里打开 .env 文件。": ". Prepare a .env file in the project root. If API_KEY is missing, add a line containing “API_KEY=” without the quotes. Add .env to .gitignore. Preserve existing content and the default model. Stay offline for now. When done, tell me where to open .env.",
+  "按 AI 提示打开": "Follow the instructions to open",
+  "文件，找到": " and look for the line beginning with",
+  "这一行。": ".",
+  "在官网创建密钥，填到电脑里": "Create a key and save it locally",
+  "前往": "Open",
+  "终南集「API 密钥」↗": "Zhongnanji API Keys ↗",
+  "，点击「创建密钥」。如需选择调度策略，保留默认设置。创建后点「复制」。": " and choose “Create key”. If prompted for a routing policy, keep the default. After creating the key, select “Copy”.",
+  "回到": "Return to",
+  "文件，把密钥粘贴到": " and paste the key immediately after",
+  "的等号后，保存并关闭文件。Windows 按 Ctrl + S，Mac 按 Command + S。": ". Save the file and close it. Use Ctrl + S on Windows or Command + S on Mac.",
+  "密钥只填在本地文件里。": "Keep the key in your local file only. ",
+  "不要发到聊天框或截图给别人。等号后面已有内容时，先确认用途，避免覆盖。": "Never send it in a chat or screenshot. If there is already a value after the equals sign, check what it is for before replacing it.",
+  "回到原来的对话，检查连接": "Test the connection in the same chat",
+  "把下面这段话发到第 2 步的对话中。": "Send this prompt in the chat from step 2.",
+  "第二段 · 发给 AI": "Prompt 2",
+  "复制第二段话": "Copy the second prompt",
+  "请读取项目里的 SKILL.md，让本地程序从 .env 读取 API_KEY。仅通过 https://www.znyhai.com 查询我能用的模型和可用余额。告诉我是否查到、模型数量和余额。不要显示密钥，不要生成内容。失败时告诉我该检查哪一步。": "Read SKILL.md in this project. Have the local program read API_KEY from .env. Use only https://www.znyhai.com to check which models I can access and my available balance. Tell me if the query succeeded, how many models I can use and my balance. Never display my key or generate content. If the query fails, tell me which step to check.",
+  "看到": "If you see the ",
+  "模型数量和可用余额": "model count and available balance",
+  "，说明账号查询已接通。如果没有查到，请确认工具已允许联网、打开的是同一文件夹，再检查密钥已启用、粘贴完整且已保存。": ", your account query worked. Otherwise, check that your tool has internet access and the same folder is open. Make sure the key is active, complete and saved.",
+  "以后打开同一文件夹时，让 AI 先读 SKILL.md。生成内容可能扣费，请先确认价格。仅限本人或所在组织内部自用，不得转售或分发密钥及接口。": "Next time you open this folder, ask AI to read SKILL.md first. Check prices before generating content, as fees may apply. Keys and APIs are for your own use or internal use by your organization only. Do not resell or redistribute them.",
+  "重选工具 ↑": "Change tool ↑",
+  "查询报价": "Pricing",
+  "AI 应用超市 ↗": "AI apps ↗",
+  "Skill 市场 ↗": "Skill marketplace ↗",
+  "终南集实用课程 ↗": "Zhongnanji tutorials ↗",
+  "每日更新 · 终南集": "Daily updates · Zhongnanji",
+  "主导航": "Main navigation",
+  "首页": "Home",
+  "模型报价": "Pricing",
+  "API 接入": "API guide",
+  "注册体验": "Sign up",
+  "每日更新": "Updates",
+  "按日期查阅": "Browse by date",
+  "上一期": "Previous issue",
+  "选择更新日期": "Choose a date",
+  "下一期": "Next issue",
+  "正在载入更新…": "Loading updates…",
+  "请在浏览器中启用 JavaScript，或到": "Enable JavaScript or visit the",
+  "终南集官网": "Zhongnanji website",
+  "查看公告。": " to read announcements.",
+  "查看长图": "Poster (CN)",
+  "复制朋友圈文案": "Copy for WeChat",
+  "本期要点": "Highlights",
+  "内容整理自": "Source",
+  "终南集官网系统公告 ↗": "Zhongnanji announcements ↗",
+  "查看公告原图": "Original (CN)",
+  "朋友圈文案": "WeChat Moments post",
+  "复制文案": "Copy post",
+  "下载文本": "Download text",
+  "跟着试一试": "Try it yourself",
+  "登录或注册终南集 ↗": "Sign in or sign up ↗",
+  "先查模型报价 →": "Check prices first →",
+  "平权时代，AI 的问题交给 AI。": "AI for everyone. Let AI handle the questions.",
+  "放大": "Zoom in",
+  "下载原图": "Download",
+  "关闭预览": "Close preview",
+  "图片暂时无法加载，请稍后再试。": "Image unavailable. Please try again later.",
+  "微信中可长按图片保存到相册，发朋友圈时配上本期文案。": "In WeChat, press and hold the image to save it, then share it on Moments with this post.",
+  "← 返回该模型报价": "← Back to model pricing",
+  "适合 Windows 10 / 11，下载助手后按提示授权。": "For Windows 10 or 11. Download the assistant and follow the prompts to authorize access.",
+  "下载 SKILL.md，在当前项目中使用终南集。": "Download SKILL.md to use Zhongnanji in this project.",
+  "MCP 远程直连": "Remote MCP",
+  "在软件的 MCP 设置中添加工具，需专用密钥。": "Add tools in your MCP settings using a dedicated key.",
+  "常用工具": "Popular tools",
+  "找到 1 项工具": "1 tool found",
+  "没找到匹配的软件，请尝试输入部分名称，或查看下方对照表。": "No matches. Try part of the name or check the table below.",
+  "已复制": "Copied",
+  "请手动复制": "Copy manually",
+  "更新暂时无法载入，请刷新页面或访问终南集官网。": "Could not load updates. Refresh or visit the Zhongnanji website.",
+  "已复制文案，可以去朋友圈粘贴了": "Copied. Paste your post into WeChat Moments.",
+  "浏览器限制自动复制，请长按文案或按复制快捷键": "Your browser blocked copying. Press and hold the text or use the copy shortcut.",
+  "适宽": "Fit width",
+  "公告原图": "Announcement",
+  "本期长图": "Poster",
+  "该日期暂无收录，已为你显示最新一期。": "No issue for this date. Showing the latest one.",
+  "换台设备，\n进度还在": "Switch devices,\nkeep going",
+  "电脑上提交的那段视频还在生成？出门后，用手机打开原会话接着看。": "Still waiting for a video you started on your computer? Open the same chat on your phone to check its progress.",
+  "3 项": "3",
+  "重磅升级": "Upgrades",
+  "5 项": "5",
+  "体验优化": "Improvements",
+  "4 项": "4",
+  "问题修复": "Fixes",
+  "1 项": "1",
+  "开发者更新": "Developer update",
+  "换台设备，找回生成进度": "Find your active jobs on another device",
+  "生图、视频和音频任务提交后，即使换设备、刷新页面或清理浏览器缓存，重新进入原会话就能找回进行中的任务。": "After submitting an image, video or audio job, return to the original chat to find it. This works even after switching devices, reloading the page or clearing your browser cache.",
+  "爆款复刻，长视频分段做": "Plan longer videos in sections",
+  "在选图池里挑选主体，按段规划长视频。系统会保存逐步对齐的进度。": "Choose a subject from the image pool in Viral Remix, then plan one section at a time. The tool saves your progress as you align each segment.",
+  "长对话，留意用量圆环": "Watch the usage ring in long chats",
+  "智能对话和无限画布新增上下文用量提醒。用量高时可按需另开会话，控制消耗。任务完成后自动收尾，减少重复展示终稿。": "Smart Chat and Infinite Canvas now show how much context you have used. Start a fresh chat if needed to manage costs. Tasks wrap up automatically, so the final result appears fewer times.",
+  "智能剪辑": "Smart editing",
+  "新增一键音画搭配和花字工具，优化讲解片口播对齐和导出前检查。": "Match audio to footage in one click and add stylized captions. Explainer videos get better narration timing and pre-export checks.",
+  "消费记录": "Usage history",
+  "输入模型名称，就能跨页搜索这个模型的全部历史消费明细。": "Enter a model name to search all pages of your billing history.",
+  "漫剧创作": "Motion comics",
+  "换模型时自动检查音色是否兼容。角色资产可以直接在列表里改，克隆音色也更好选。": "Changing models now triggers a voice compatibility check. Edit characters directly in the list and find cloned voices more easily.",
+  "Windows 下载": "Windows downloads",
+  "在个人偏好里设置默认下载目录，作品直接存进常用文件夹。": "Set your default download folder in Preferences to save projects where you usually keep them.",
+  "语音合成": "Speech synthesis",
+  "调整高峰期配音任务的排队顺序，让长文本合成更稳定。": "Changes to the voiceover queue improve reliability for long scripts at peak times.",
+  "智能体输入框": "Agent input",
+  "修复输入框与正文叠字、遮挡待确认卡片的问题。": "Fixed overlapping text and an input box that covered confirmation cards.",
+  "素材引用": "Media references",
+  "修复 @ 引用后数字粘连、安卓端退格误清空的问题。": "Fixed digits sticking to @ mentions and accidental clearing when pressing Backspace on Android.",
+  "生成参数": "Generation settings",
+  "修复切换参数后立刻提交，偶尔仍按旧参数预估上限的问题。": "Fixed a cost estimate that could still use the old settings if you submitted immediately after a change.",
+  "视频与画布": "Video and canvas",
+  "修正长视频任务状态提示，补上画布模型加载异常时的重试入口。": "Corrected long-video status messages and added a retry option when a canvas model fails to load.",
+  "开发者 / API": "Developers / API",
+  "更新 Windows 安装包的官方代码签名，优化画布历史冷归档事件拉取时的回退显示。": "Updated the official code signature for the Windows installer and improved the fallback display when retrieving archived canvas history.",
+  "在电脑上提交一段视频，确认任务已经开始生成。": "Submit a video on your computer and check that generation has started.",
+  "换到手机，登录同一账号，进入视频工作台。": "Sign in to the same account on your phone and open the video workspace.",
+  "打开刚才的会话，查看进行中的任务，先别重复提交。": "Open the original chat and look for the running job before submitting it again.",
+  "要出门了？合上电脑，路上用手机看进度。": "Heading out? Close your laptop and check progress on your phone.",
+  "声音和画面，\n一起出生": "Sound meets\npicture",
+  "写下掰开面包的那一刻，让 MAGI-2.5 连那声「咔嚓」一起拍。": "Describe a loaf being torn open. Let MAGI-2.5 capture the crack of the crust, too.",
+  "4–30 秒": "4–30 s",
+  "MAGI 时长": "MAGI duration",
+  "MAGI 有声成片": "MAGI with audio",
+  "1–10 张": "1–10",
+  "可灵参考图": "Kling references",
+  "可灵样片": "Kling preview",
+  "重磅上新": "New releases",
+  "MAGI-2.5 音画同步": "MAGI-2.5 synchronized audio and video",
+  "写一句话，或混合参考图片、视频和音频，生成 4–30 秒 1080P 有声视频。支持六种常用比例和宽银幕。": "Use a prompt or combine reference images, video and audio to generate 4–30 seconds of 1080p video with sound. Choose from six common aspect ratios plus widescreen.",
+  "Windows 与安卓同步升级": "Windows and Android updates",
+  "Windows v1.2.2 将下载和本地扫描移到后台。安卓 v1.1.5 优化大文件上传与视频下载，成片可直接存入相册。": "Windows v1.2.2 moves downloads and local scans into the background. Android v1.1.5 improves large uploads and video downloads and lets you save videos to your gallery.",
+  "模型与能力": "Models and features",
+  "可灵 4.5 预览版": "Kling 4.5 Preview",
+  "多图融合支持 1–10 张参考图，长镜头里人物和场景更连贯。1–9 张可先试 480P 样片，再转 1080P 正式版。10 张仅限六种常用比例。样片和正式版分别计费。": "Blend 1–10 reference images to keep characters and settings consistent in long shots. With 1–9 images, try 480p before rendering at 1080p. With 10, only six standard aspect ratios are available. Previews and final renders are billed separately.",
+  "选模型，先看懂每一档": "Compare tiers before choosing a model",
+  "在规格弹窗顶部搜名称，试算费用。展开全表，逐档对比支持的能力和使用条件。": "Search by name at the top of the specifications panel and estimate the cost. Expand the full table to compare features and requirements across tiers.",
+  "参考音色": "Voice samples",
+  "上传时自动剪去首尾静音，提前检查音质。": "Uploads now trim silence at the beginning and end and check audio quality.",
+  "手机选型": "Mobile model picker",
+  "创作列表换上单色图形和系列标识，方便找回常用模型。": "Monochrome icons and series labels make familiar models easier to find.",
+  "无限画布": "Infinite Canvas",
+  "加强分组尺寸约束与折叠恢复，减少加载时的跳动和错位。": "Updated group sizing and restoration of collapsed groups reduce jumps and alignment issues on load.",
+  "素材提速": "Faster media processing",
+  "参考图和视频减少重复读取与转码，缩短高峰期排队时间。": "Fewer repeated reads and conversions of reference images and videos help shorten queues at peak times.",
+  "短信验证": "SMS verification",
+  "验证码发送过于频繁时给出清晰提示，换号后倒计时不再串号。": "Clearer warnings when you request codes too often. Changing phone numbers now resets the countdown correctly.",
+  "素材超限": "Media limits",
+  "修复参考音视频超出规格后仍反复重试的问题。": "Fixed repeated retries when reference audio or video exceeded the limits.",
+  "长对话": "Long chats",
+  "修复发送超长内容时偶发的请求中断。": "Fixed occasional interruptions when sending very long messages.",
+  "画布整理": "Canvas layout",
+  "修复离屏卡片高度回弹，以及折叠分组整理后偶发的错位。": "Fixed off-screen cards changing height and occasional alignment problems after organizing collapsed groups.",
+  "API 密钥管理": "API key settings",
+  "编辑窗口改为三栏，模型限制更直观，固定线路独立成列。新增校验，避免误锁权限。": "The editor now shows model limits more clearly across three columns, with a separate column for fixed routes. New checks help prevent accidental lockouts.",
+  "新增多路原生供给。提交长文前先检查是否超出上下文窗口，减少无效等待。": "Added multiple native providers. Long prompts are checked against the context window before submission.",
+  "打开视频工作台，选 MAGI-2.5，用纯文字试一镜。": "In the video workspace, choose MAGI-2.5 and try a text-only shot.",
+  "写下「镜头推近，手掰开面包，外壳咔嚓一声」。": "Try “The camera moves closer. Hands tear open a loaf. The crust cracks.”",
+  "先选 4 秒，核对费用后生成。回放时听一听声音落在哪一帧。": "Start with four seconds. Check the price before generating, then replay the clip to check the timing of the sound.",
+  "面包裂开的那一刻，你听见「咔嚓」了吗？": "Did you hear the crack just as the bread split?",
+  "🚀 今日更新速递｜终南集 12.31\n电梯门一开，手机上还能看到刚才电脑里那条视频的生成进度。换台设备，接着做。\n\n1、生图、视频、音频三大工作台支持跨设备找回进行中的任务。刷新页面或清理浏览器缓存后，先回原会话看进度，别急着再提交。\n2、爆款复刻新增主体选图池，长视频可以分段规划，对齐进度也会保存。\n3、智能对话和无限画布新增用量圆环和省费提醒。长对话消耗高时，可按需另开会话。任务结束后，终稿也少了重复展示。\n4、剪辑新增一键音画搭配和花字，讲解片优化口播对齐与导出前检查。漫剧换模型会检查音色兼容性，角色资产能直接在列表里改。\n5、查账单时输入模型名，跨页搜全部历史明细。Windows 可设默认下载位置，高峰期长文本配音也更稳定。\n6、修复 4 项问题，涉及输入框遮挡、素材引用和安卓退格、切换参数后的预估上限、长视频状态提示和画布加载重试。\n7、开发者工具 CLI 升至 0.1.0-preview.72，更新 Windows 安装包签名，优化画布历史归档事件的回退显示。\n\n更多详见 P1\n\n🔥 终南集人工智能聚合平台\n🎬 视频、音频、图片、漫剧和无限画布\n🛠️ 查模型报价、学 API 接入、找实用课程\n平权时代，AI 的问题交给 AI。\n👉 www.znyhai.com": "🚀 Zhongnanji · Dec 31\nCheck the progress of a video you started on your computer, even when you’re out with just your phone.\n\n1. Find active image, video and audio jobs on another device. After a refresh or cache reset, check the original chat before resubmitting.\n2. Pick subjects from a pool of images in Viral Remix. Plan long videos in segments and save alignment progress.\n3. Smart Chat and Infinite Canvas show context usage and cost reminders. Start a new chat as needed. Completed tasks show fewer repeated final results.\n4. Match audio and video in one click and add stylized captions. Explainer videos get better narration timing and export checks. Motion comics check voice compatibility when you switch models and let you edit characters in the list.\n5. Search billing history by model, set a Windows download folder and get more reliable long voiceovers at peak times.\n6. Four fixes address input overlap, media references and Android backspacing, stale estimates after changing settings, and long-video status and canvas retries.\n7. CLI 0.1.0-preview.72 updates the Windows installer signature and improves fallback display for archived canvas history.\n\nSee the first image for details.\n\n🔥 Zhongnanji AI platform\n🎬 Video, audio, images, motion comics and Infinite Canvas\n🛠️ Compare prices, connect an API and explore tutorials.\nAI for everyone. Let AI handle the questions.\n👉 www.znyhai.com",
+  "🚀 今日更新速递｜终南集 12.30\n「镜头推近，手掰开面包，外壳咔嚓一声。」今天试试把声音也写进镜头里。\n\n1、MAGI-2.5 音画同步视频上线！纯文字，或混合参考图片、视频和音频，生成 4–30 秒 1080P 有声成片。支持六种常用比例和宽银幕。\n2、Windows v1.2.2 与安卓 v1.1.5 同步升级。桌面端下载、扫描转到后台，安卓端成片可直存相册。\n3、可灵 4.5 预览版支持 1–10 张参考图融合，长镜头人物和场景更连贯。1–9 张可先看 480P 样片，再转 1080P 正式版。10 张仅限六种常用比例。样片和正式版分别计费。\n4、模型规格查询改版，顶部搜名称，试算费用，多档全表展开看。\n5、参考音色自动剪首尾静音并检查音质。手机端选型更清楚，画布分组更稳，图片和视频预处理更快。\n6、修复 4 项问题，涉及验证码频控提示和换号倒计时、素材超限重试、长对话中断、画布卡片回弹与分组错位。\n7、开发者 / API 密钥编辑改为三栏，模型限制更直观，固定线路独立成列，新增防误操作校验。Gemini 4 新增多路原生供给和长文预检。\n\n更多详见 P1\n\n🔥 终南集人工智能聚合平台\n🎬 视频、音频、图片、漫剧和无限画布\n🛠️ 查模型报价、学 API 接入、找实用课程\n平权时代，AI 的问题交给 AI。\n👉 www.znyhai.com": "🚀 Zhongnanji · Dec 30\n“The camera moves closer. Hands tear open a loaf. The crust cracks.” Try adding sound to your shot description.\n\n1. MAGI-2.5 generates 4–30 seconds of 1080p video with synchronized sound from text or a mix of images, video and audio. It supports six common aspect ratios plus widescreen.\n2. Windows v1.2.2 moves downloads and scans into the background. Android v1.1.5 saves videos directly to your gallery.\n3. Kling 4.5 Preview blends 1–10 image references for consistent long shots. With 1–9, preview at 480p before rendering at 1080p. With 10, only six common aspect ratios are available. Preview and final renders are billed separately.\n4. Search models by name, estimate costs and compare all tiers in one table.\n5. Voice samples get automatic silence trimming and quality checks. Mobile model selection is clearer, canvas groups are more stable, and media processing is faster.\n6. Four fixes cover SMS limits and number changes, media retries, interrupted long chats, and canvas card and group layout.\n7. API key settings now use three columns, clearer model limits, separate fixed routes and extra checks. Gemini 4 adds native providers and checks long prompts before sending.\n\nSee the first image for details.\n\n🔥 Zhongnanji AI platform\n🎬 Video, audio, images, motion comics and Infinite Canvas\n🛠️ Compare prices, connect an API and explore tutorials.\nAI for everyone. Let AI handle the questions.\n👉 www.znyhai.com",
+  "换台设备，进度还在": "Switch devices, keep going",
+  "换台设备，进度还在 · 2026-12-31 · 终南集每日更新": "Switch devices, keep going · 2026-12-31 · Zhongnanji updates",
+  "声音和画面，一起出生": "Sound meets picture",
+  "声音和画面，一起出生 · 2026-12-30 · 终南集每日更新": "Sound meets picture · 2026-12-30 · Zhongnanji updates"
+});
+EN_RULES.push(
+  [/Codex 桌面版/g,'Codex Desktop'],
+  [/Codex 命令行版/g,'Codex CLI'],
+  [/Claude 桌面版/g,'Claude Desktop'],
+  [/^查看 (.+) 的接入方式$/g,'Show setup methods for $1'],
+  [/^(.+) · 任选一种方式$/g,'$1 · Choose a method'],
+  [/^(.+) · 查看接入步骤$/g,'$1 · Setup steps'],
+  [/^已选 (.+)，第 2 步已为你填好文件保存路径。$/g,'$1 selected. The file path in step 2 is ready.'],
+  [/^(?:.+ · )?在连接助手中选择「(.+?)」。/g,'Select “$1” in the connection assistant.'],
+  [/授权后完全退出并重开 Codex，在模型菜单里选择 GPT 模型。$/g,' After authorization, quit and reopen Codex, then select a GPT model from the model menu.'],
+  [/^在网页的客户端列表中选择「(.+?)」。$/g,'Select “$1” in the client list on the website.'],
+  [/^找到 (\d+) 项，请选择软件版本$/g,'$1 matches. Choose a version.'],
+  [/^(.+)，MCP$/g,'$1, MCP'],
+  [/^(\d{4}-\d{2}-\d{2}) 终南集公告原图$/g,'Zhongnanji announcement, $1'],
+  [/^(\d{4}-\d{2}-\d{2}) 终南集本期长图$/g,'Zhongnanji poster, $1']
+);
+
+ Object.assign(EN,{'实用课程':'Tutorials','AI 应用超市':'AI apps','终南集 AI 模型服务中心':'Zhongnanji AI Model Hub','平权时代，AI 的问题交给 AI':'AI for everyone. Let AI do the work.'});
+ EN_RULES.unshift([/^按(Token|秒|次|万字|万计费字符)（(\d+)）$/,(_,u,n)=>({Token:'Tokens','秒':'Seconds','次':'Jobs','万字':'10K chars','万计费字符':'10K chars'}[u])+' ('+n+')']);
+ const key='znj.prices.language';
+ const args=new URL(location.href).searchParams;
+ function stored(){try{return localStorage.getItem(key)}catch{return null}}
+ let english=(['en','zh'].includes(args.get('lang'))?args.get('lang'):stored())==='en';
+ const cache=new Map();
+ function translate(value){
+  if(!english||!value||!/[一-鿿]/.test(value))return value;
+  const zh=value.trim();
+  let en=EN[zh]||cache.get(zh);
+  if(!en){
+   en=zh;
+   for(const [match,sub] of EN_RULES)en=en.replace(match,sub);
+   if(cache.size>4500)cache.clear();
+   cache.set(zh,en);
+  }
+  return value.replace(zh,()=>en);
+ }
+ window.znjText=translate;
+ const attrs=['title','aria-label','aria-roledescription','alt','placeholder','aria-valuetext'];
+ const originals=new WeakMap();
+ function localize(node,attr){
+  const old=attr?node.getAttribute(attr):node.data;
+  if(!old)return;
+  const saved=originals.get(node)?.[attr];
+  const source=saved&&saved.output===old?saved.input:old;
+  const output=translate(source);
+  if(output===old)return;
+  if(!originals.has(node))originals.set(node,Object.create(null));
+  originals.get(node)[attr]={input:source,output};
+  if(attr)node.setAttribute(attr,output);else node.data=output;
+ }
+ function visit(el){
+  if(el.nodeType===3){localize(el,'');return}
+  if(el.nodeType!==1||el.matches('script,style,noscript,textarea,template,[data-language],#movingArt,.i'))return;
+  for(const attr of attrs)if(el.hasAttribute(attr))localize(el,attr);
+  for(const child of el.childNodes)visit(child);
+ }
+ function selector(parent,after){
+  if(!parent)return;
+  const button=document.createElement('button');
+  button.type='button';button.dataset.language='';button.className='znLang';
+  button.onclick=()=>{english=!english;apply(true)};
+  if(after)parent.append(button);else parent.prepend(button);
+ }
+ selector(document.querySelector('.sceneTools'),true);
+ selector(document.querySelector('.zn-out'),true);
+ selector(document.querySelector('.wrap.bar'),true);
+ if(!document.querySelector('#landing'))selector(document.querySelector('header .bar,header .nav'),true);
+ const watch=new MutationObserver(records=>{
+  watch.disconnect();
+  for(const change of records){
+   if(!change.target.isConnected)continue;
+   if(change.type==='attributes')localize(change.target,change.attributeName);
+   else if(change.type==='characterData')visit(change.target);
+   else for(const node of change.addedNodes)if(node.isConnected)visit(node);
+  }
+  observe();
+ });
+ function observe(){
+  if(english)watch.observe(document.documentElement,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:attrs});
+ }
+ function apply(updateURL){
+  watch.disconnect();
+  const lang=english?'en':'zh';
+  document.documentElement.lang=english?'en':'zh-CN';
+  if(updateURL||args.has('lang'))try{localStorage.setItem(key,lang)}catch{}
+  if(updateURL){
+   const u=new URL(location.href);
+   u.searchParams.set('lang',lang);
+   try{history.replaceState(history.state,'',u.href)}catch{}
+  }
+  for(const b of document.querySelectorAll('[data-language]')){
+   b.textContent=english?'中文':'English';
+   b.lang=english?'zh-CN':'en';
+   b.setAttribute('aria-label',english?'切换到中文':'Switch to English');
+  }
+  visit(document.querySelector('title'));visit(document.body);
+  const search=document.getElementById('searchClient');
+  if(search){
+   for(const [cn,en] of Object.entries(EN)){
+    if(['Codex 桌面版','Codex 命令行版','Claude 桌面版'].includes(cn)&&[cn,en].includes(search.value))search.value=english?en:cn;
+   }
+  }
+  observe();
+ }
+ apply(false);
+ window.addEventListener('pageshow',e=>{if(e.persisted&&!args.has('lang')){english=stored()==='en';apply(false)}});
+})();
+</script></body>
 </html>
