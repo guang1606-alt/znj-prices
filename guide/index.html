@@ -360,9 +360,9 @@ const byId=id=>document.getElementById(id);
 const model=new URLSearchParams(location.hash.slice(1)).get('model');
 const base=location.protocol==='file:'?'../index.html':'../';
 for(const link of [byId('backPrices'),byId('priceFooter')]){
- link.href=base;
+ link.href=base+'#prices';
  if(model&&model.length<=160){
-  link.href+='#'+new URLSearchParams({model});
+  link.href=base+'#'+new URLSearchParams({model});
   link.textContent='← 返回该模型报价';
  }
 }
