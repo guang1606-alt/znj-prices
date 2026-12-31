@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071e1b">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>终南集 · 入画邀请函</title>
+<meta name="description" content="轻点画中二维码进入终南集，查模型报价、看用户作品、学 API 接入。">
+<link rel="canonical" href="https://guang1606-alt.github.io/znj-prices/invite/">
+<meta property="og:title" content="终南集 · 入画邀请函">
+<meta property="og:type" content="website">
+<meta property="og:description" content="轻点二维码进入服务中心，点右上角网址打开工具官网。">
+<meta property="og:url" content="https://guang1606-alt.github.io/znj-prices/invite/">
+<meta property="og:image" content="https://guang1606-alt.github.io/znj-prices/invite/card.jpg">
+<meta property="og:image:alt" content="终南集山水邀请函">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}
+html{background:#071e1b;color:#fbe5b5;font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:14px 12px;padding:max(14px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:radial-gradient(ellipse at 50% 9%,#21473b,#0a2722 52%,#051814 100%)}
+main{width:min(100%,630px);width:min(100%,630px,max(318px,calc((100svh - 135px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * .75)));min-width:0}
+figure{position:relative;margin:0;width:100%;box-shadow:0 16px 46px #01130fac,0 0 0 1px #ddb7796b}
+#poster{display:block;width:100%;height:auto;aspect-ratio:3/4;-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto}
+a,button{cursor:pointer;color:inherit;text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.hit{position:absolute;display:block;outline-offset:-2px;border-radius:4px}
+#official{top:.65%;right:8.7%;width:41%;height:7.8%}
+#official:after{content:'';position:absolute;left:25%;bottom:22%;width:73%;border-bottom:1px solid #23554799}
+#service{left:8%;bottom:1.2%;width:84%;height:7%}
+#qr{top:52.5%;left:24.4%;width:51.2%;height:38.6%;pointer-events:none}
+@media(hover:hover) and (pointer:fine){#qr{pointer-events:auto}.hit:hover{box-shadow:inset 0 0 0 2px #e4b668;background:#fff0b416}}
+@media(any-pointer:coarse){#qr{pointer-events:none}}
+.hit:focus-visible{outline:3px solid #c78628}
+nav{position:relative;display:flex;justify-content:center;gap:8px;margin-top:16px}
+nav>*{font:inherit;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:45px;border-radius:7px;padding:0 11px;flex:1;white-space:nowrap;font-size:14px;background:#11352e;color:#fbe3b4;border:1px solid #bda67485}
+nav a{flex:1.4;color:#072d24;font-weight:650;background:linear-gradient(115deg,#ffebb5,#e8bf76);border-color:#eed093}
+nav svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+nav a:hover,button:hover{filter:brightness(1.14)}
+nav :focus-visible,#url:focus{outline:2px solid #fff8d5;outline-offset:3px}
+p{margin:10px 0 0;font-size:13px;line-height:1.55;text-align:center;color:#d4dfce;text-wrap:pretty}
+#url{display:block;width:100%;margin-top:10px;padding:10px 6px;background:#102e28;color:#fff4d2;border:1px solid #cdaf71;font-size:14px}
+[hidden]{display:none!important}
+@media(max-width:420px){nav>*{padding:0 6px;font-size:13px;gap:4px}nav{gap:6px;margin-top:12px}}
+@media(max-width:355px){nav svg{display:none}nav>*{padding-inline:4px;font-size:12px}p{font-size:12px}}
+@media(max-height:500px) and (orientation:landscape){
+ body{padding-block:6px}
+ main{width:min(96%,calc(73svh + 255px));display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,45%);gap:12px;align-items:center}
+ figure{width:min(100%,max(200px,calc(73svh - 8px)));justify-self:end}
+ nav{margin:0;flex-direction:column}p{font-size:12px}
+}
+</style>
+</head>
+<body>
+<main>
+ <figure>
+  <img id="poster" width="1920" height="2560" src="./card.jpg" alt="终南集入画邀请函。轻点右上角网址访问工具官网，轻点二维码进入服务中心。">
+  <a class="hit" id="official" href="https://www.znyhai.com/zh-CN/home" aria-label="打开工具官网 www.znyhai.com"></a>
+  <a class="hit" id="qr" href="../#center" aria-label="点击二维码进入服务中心"></a>
+  <a class="hit" id="service" href="../#center" aria-label="进入终南集服务中心"></a>
+ </figure>
+ <div>
+  <nav aria-label="邀请函操作">
+   <a id="enter" href="../#center"><span>进入服务链接</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+   <button type="button" id="copy" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h12v13H8zM4 16V3h12"/></svg><span>复制链接</span></button>
+   <button type="button" id="share" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V2M7 7l5-5 5 5M5 10H3v11h18V10h-2"/></svg><span>分享</span></button>
+  </nav>
+  <p id="hint" role="status" aria-live="polite">轻点二维码进入服务中心，长按可识别或保存</p>
+  <input id="url" type="text" readonly aria-label="邀请函链接" hidden>
+ </div>
+</main>
+<script>
+'use strict';
+const byID=id=>document.getElementById(id);
+const poster=byID('poster'),copy=byID('copy'),share=byID('share'),field=byID('url'),hint=byID('hint');
+const params=new URLSearchParams(location.search);
+let en=params.get('lang')==='en';
+if(!params.has('lang'))try{en=localStorage.getItem('znj.prices.language')==='en'}catch{}
+const title=en?'Zhongnanji · Invitation':'终南集 · 入画邀请函';
+const link=document.querySelector('link[rel=canonical]').href+(en?'?lang=en':'');
+const message=(zh,english)=>hint.textContent=en?english:zh;
+const initial=matchMedia('(pointer:coarse)').matches?
+ ['轻点二维码进入服务中心，长按可识别或保存','Tap the QR code to enter. Press and hold to scan or save.']:
+ ['点右上角网址去工具官网，点二维码进入服务中心','Click the website for AI tools or the QR code for the service center.'];
+message(...initial);
+if(en){
+ document.documentElement.lang='en';document.title=title;
+ for(const [id,label] of [['enter','Open center'],['copy','Copy link'],['share','Share']])byID(id).querySelector('span').textContent=label;
+ for(const id of ['qr','service','enter'])byID(id).href=byID(id).href.replace('#center','?lang=en#center');
+ byID('official').setAttribute('aria-label','Open www.znyhai.com');
+ byID('qr').setAttribute('aria-label','Open the service center');
+ byID('service').setAttribute('aria-label','Open the service center');
+ poster.alt='Zhongnanji invitation. Tap the QR code for the service center.';
+ field.setAttribute('aria-label','Invitation link');
+ document.querySelector('nav').setAttribute('aria-label','Invitation actions');
+}
+poster.onerror=()=>{message('图片加载失败，可直接进入服务中心。','The image could not load. Use Open center to continue.')};
+if(poster.complete&&!poster.naturalWidth)poster.onerror();
+copy.hidden=false;share.hidden=false;
+field.value=link;field.onclick=()=>field.select();
+async function copyLink(){
+ field.hidden=true;
+ try{await navigator.clipboard.writeText(link);message('链接已复制，粘贴到微信即可转发。','Link copied. Paste it into a chat to share.')}
+ catch{field.hidden=false;field.focus();field.select();message('请复制下方链接转发。','Copy and share the link below.')}
+}
+copy.onclick=copyLink;
+share.onclick=async()=>{
+ const data={title,url:link};
+ if(!navigator.share||navigator.canShare&&!navigator.canShare(data)){
+  if(/MicroMessenger/i.test(navigator.userAgent))message('点微信右上角「···」转发给朋友，也可复制链接。','Use the WeChat menu to forward this page or copy the link.');
+  else await copyLink();
+  return;
+ }
+ try{await navigator.share(data);message(...initial)}
+ catch(e){if(e.name!=='AbortError')await copyLink()}
+};
+ // Keep native long-press actions on the image itself.
+ let press=null;
+ poster.addEventListener('pointerdown',e=>{
+  press=e.isPrimary?{x:e.clientX,y:e.clientY,t:performance.now()}:null;
+ });
+ for(const event of ['pointercancel','contextmenu','dragstart'])poster.addEventListener(event,()=>{press=null});
+ poster.addEventListener('click',e=>{
+  const start=press;press=null;
+  if(!start||performance.now()-start.t>460||Math.hypot(start.x-e.clientX,start.y-e.clientY)>12)return;
+  const rect=poster.getBoundingClientRect(),x=(e.clientX-rect.left)/rect.width,y=(e.clientY-rect.top)/rect.height;
+  if(x>=.244&&x<=.756&&y>=.525&&y<=.911)location.assign(byID('qr').href);
+ });
+</script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8"><meta name="edition" content="c82e9f7c18f2fa74"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8"><meta name="edition" content="9474e0fe22fac5f8"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#103b32">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; media-src 'self'; img-src 'self' data:; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
@@ -1255,6 +1255,9 @@ html.hasCard,html.hasCard body{overflow:hidden}
 #cardOfficialHit:hover,#cardOfficialHit:focus-visible{background:#ffe08932;box-shadow:inset 0 0 0 1px #8c681b}
 #cardCodeHit{left:24.5%;top:52.5%;width:51%;height:38.5%}
 #cardCodeHit:hover{box-shadow:0 0 0 3px #fbd18f,0 0 28px #fbd18f77}
+#cardAddress{position:absolute;left:8%;width:84%;bottom:1.2%;height:7%}
+#cardAddress:hover{box-shadow:inset 0 0 0 2px #fbd18f}
+@media(any-pointer:coarse){#cardCodeHit{pointer-events:none}}
 #saveCardImage[hidden]~a{display:none}
 #saveCardDialog #cardCenter{display:flex;align-items:center;justify-content:center;gap:12px;min-height:46px;margin-bottom:10px;background:linear-gradient(105deg,#e5bb75,#ffe5aa,#eac584);color:#07372e;letter-spacing:.12em;font:700 18px/1.3 "Songti SC","STSong",serif;border:1px solid #b38c4e;border-radius:7px}
 #cardCenter:after{content:"→";font:20px serif;transition:transform .2s}
@@ -1841,6 +1844,7 @@ header .bar>.znLang{margin-left:14px}
    <img id="saveCardImage" alt="终南集山水邀请函，扫码观看数字入画开场并进入首页" width="960" height="1280" referrerpolicy="no-referrer">
    <a id="cardOfficialHit" href="https://www.znyhai.com/zh-CN/home" aria-label="打开终南集工具官网 www.znyhai.com" target="_blank" rel="noopener noreferrer" title="打开工具官网 www.znyhai.com"></a>
    <a id="cardCodeHit" href="#center" aria-label="进入终南集服务中心" title="进入终南集服务中心"></a>
+   <a id="cardAddress" href="#center" aria-label="进入终南集服务中心"></a>
    <div id="saveCardProblem" hidden>
     <span>邀请函暂时无法显示</span>
     <button type="button" id="saveCardRetry">重新加载</button>
@@ -1848,20 +1852,20 @@ header .bar>.znLang{margin-left:14px}
   </div>
   <div class="cardTools">
    <a id="cardCenter" href="#center">进入服务链接</a>
-   <p id="saveCardHelp"><strong>微信里长按邀请函</strong>，选择「保存图片」。iPhone 也可打开原图，点系统分享按钮，选择「存储图像」。</p>
+   <p id="saveCardHelp">轻点二维码进入服务中心。转发邀请函链接，好友就能点击图中网址。</p>
    <div class="cardActions">
-    <a href="./invitation.jpg" id="saveCardDownload" download="终南集·入画邀请函.jpg" target="_blank" rel="noopener noreferrer">
+    <a href="./invite/card.jpg" id="saveCardDownload" download="终南集·入画邀请函.jpg" target="_blank" rel="noopener noreferrer">
      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>下载原图
     </a>
-    <button id="saveCardShare" type="button" disabled>
-     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14V3m-5 5 5-5 5 5M7 10H4v11h16V10h-3"/></svg>分享图片
+    <button id="saveCardShare" type="button">
+     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14V3m-5 5 5-5 5 5M7 10H4v11h16V10h-3"/></svg>分享邀请函
     </button>
    </div>
    <p id="saveCardStatus" role="status" aria-live="polite"></p>
    <div class="cardLinks">
     <a href="https://www.znyhai.com/zh-CN/home" id="invitationOfficial" target="_blank" rel="noopener noreferrer">www.znyhai.com ↗</a>
     <a href="./invitation.pdf" id="saveCardPdf" download="终南集邀请函-电脑可点击版.pdf" target="_blank" rel="noopener noreferrer">下载电脑可点击版 PDF ↓</a>
-    <a href="./invitation.jpg" id="saveCardOriginal" target="_blank" rel="noopener noreferrer">打开原图 ↗</a>
+    <a href="./invite/" id="saveCardOriginal">打开邀请函 ↗</a>
    </div>
   </div>
  </div>
@@ -3209,61 +3213,46 @@ window.ZNJ_TRACKS=[{"id":"together-2027","title":"二零二七，一起一起","
  const box=$('saveCardDialog'),image=$('saveCardImage'),close=$('saveCardClose');
  const download=$('saveCardDownload'),share=$('saveCardShare'),problem=$('saveCardProblem');
  const status=$('saveCardStatus'),root=document.documentElement;
- const needsSaveHelp=/MicroMessenger|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
- if(needsSaveHelp)for(const fast of document.querySelectorAll('.qrFast'))fast.hidden=true;
- if(matchMedia('(pointer:fine)').matches&&!needsSaveHelp){
-  $('saveCardHelp').textContent='点击右上角网址前往工具官网。转发给电脑用户时，请下载带链接的 PDF。';
-  for(const fast of document.querySelectorAll('.qrFast')){
-   fast.href='./invitation.pdf';fast.download='终南集邀请函-电脑可点击版.pdf';fast.textContent='电脑可点击版 PDF ↓';
-  }
- }
- share.hidden=true;
  const note=text=>{status.textContent=text};
- const manual='当前浏览器无法直接分享图片。请长按图片或下载原图，再从相册或文件中分享。';
- let opener=null,direct=false,payload=null,revision=0,preparing=false;
- // Prepare a local JPEG before the tap. Safari requires navigator.share inside the user gesture.
- async function prepare(){
-  if(payload||preparing||!navigator.share||!navigator.canShare||location.protocol==='file:')return;
-  preparing=true;
-  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8500);
-  try{
-   const response=await fetch(download.href,{mode:'same-origin',redirect:'error',credentials:'omit',
-     cache:'force-cache',referrerPolicy:'no-referrer',signal:controller.signal});
-   if(!response.ok)return;
-   const blob=await response.blob();
-   if(!blob.size||blob.type!=='image/jpeg')return;
-   const data={files:[new File([blob],download.download,{type:'image/jpeg'})]};
-   if(navigator.canShare(data)){payload=data;share.hidden=false;share.disabled=false}
-  }catch{}finally{clearTimeout(timer);preparing=false}
+ let opener=null,direct=false,revision=0;
+ const inviteLink=()=>'https://guang1606-alt.github.io/znj-prices/invite/'+(root.lang==='en'?'?lang=en':'');
+ for(const fast of document.querySelectorAll('.qrFast')){
+  fast.removeAttribute('download');fast.href='./invite/';fast.textContent='互动邀请函 ↗';
  }
- image.onload=()=>{
-  share.disabled=!payload;problem.hidden=true;
-  if(box.open){note('');prepare()}
- };
- image.onerror=()=>{
-  image.hidden=true;problem.hidden=false;share.disabled=true;
-  note('请检查网络后重试，或单独打开原图。');
- };
+ image.onload=()=>{problem.hidden=true;if(box.open)note('')};
+ image.onerror=()=>{image.hidden=true;problem.hidden=false;note('请检查网络后重试，或单独打开原图。')};
  function load(){
-  image.hidden=false;problem.hidden=true;share.disabled=true;
-  note('正在加载邀请函…');
-  image.src=download.href;
+  image.hidden=false;problem.hidden=true;
+  note('正在加载邀请函…');image.src=download.href;
  }
  $('saveCardRetry').onclick=load;
  download.onclick=()=>note('若打开了图片，请长按保存。若浏览器开始下载，请在下载列表中查看。');
  share.onclick=async()=>{
-  if(!payload){
-   note(preparing?'正在准备图片，请稍后再点「分享图片」，也可以长按保存。':manual);
-   return;
-  }
-  const id=revision;
-  share.disabled=true;note('');
+  const id=revision,url=inviteLink(),data={title:root.lang==='en'?'Zhongnanji · Invitation':'终南集 · 入画邀请函',url};
   try{
-   await navigator.share(payload);
-   if(id===revision)note('请在所选应用或相册中确认。');
-  }catch(error){
-   if(id===revision)note(error.name==='AbortError'?'已取消分享。':'未能调起分享。请长按图片或下载原图。');
-  }finally{if(id===revision)share.disabled=false}
+   if(navigator.share&&(!navigator.canShare||navigator.canShare(data))){
+    await navigator.share(data);return;
+   }
+  }catch(error){if(error.name==='AbortError'||revision!==id)return}
+  try{
+   await navigator.clipboard.writeText(url);
+   if(id===revision)note('邀请函链接已复制，可直接粘贴到微信。');
+  }catch{
+   if(id!==revision)return;
+   note('请复制下方邀请函链接。');
+   const input=document.createElement('input');
+   input.readOnly=true;input.value=url;input.style.width='100%';input.onclick=()=>input.select();
+   status.append(input);input.focus();input.select();
+  }
+ };
+ let start;
+ image.onpointerdown=e=>{start=e.isPrimary?[e.clientX,e.clientY,performance.now()]:null};
+ for(const evt of ['pointercancel','contextmenu','dragstart'])image.addEventListener(evt,()=>{start=null});
+ image.onclick=e=>{
+  const down=start;start=null;
+  if(!down||performance.now()-down[2]>460||Math.hypot(e.clientX-down[0],e.clientY-down[1])>12)return;
+  const rect=image.getBoundingClientRect(),x=(e.clientX-rect.left)/rect.width,y=(e.clientY-rect.top)/rect.height;
+  if(x>=.244&&x<=.756&&y>=.525&&y<=.911)$('cardCenter').click();
  };
  function open(button){
   if(box.hasAttribute('open'))return;
@@ -3273,7 +3262,7 @@ window.ZNJ_TRACKS=[{"id":"together-2027","title":"二零二七，一起一起","
   root.classList.add('hasCard');
   box.scrollTop=0;close.focus({preventScroll:true});
   if(!image.naturalWidth||image.hidden)load();
-  else{share.disabled=!payload;note('');prepare()}
+  else note('');
  }
  function restore(){
   if(box.hasAttribute('open'))return;
@@ -3289,7 +3278,7 @@ window.ZNJ_TRACKS=[{"id":"together-2027","title":"二零二七，一起一起","
   if(box.close)box.close();
   else{box.removeAttribute('open');restore()}
  }
- for(const a of [$('cardCenter'),$('cardCodeHit')])a.onclick=event=>{
+ for(const a of [$('cardCenter'),$('cardCodeHit'),$('cardAddress')])a.onclick=event=>{
   if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
   event.preventDefault();
   direct=false;opener=null;dismiss();
@@ -3313,10 +3302,6 @@ window.ZNJ_TRACKS=[{"id":"together-2027","title":"二零二七，一起一起","
   }
  });
  document.addEventListener('click',event=>{
-  const fast=event.target.closest('.qrFast');
-  if(fast&&needsSaveHelp){
-   event.preventDefault();open(fast);return;
-  }
   const button=event.target.closest('[data-save-card]');
   if(!button)return;
   event.preventDefault();open(button);
@@ -3709,6 +3694,10 @@ Object.assign(EN,{
 
 // UI text only. Keep catalogue data, option values, calculation inputs and links intact.
 Object.assign(EN,{
+ '分享邀请函':'Share invite','打开邀请函 ↗':'Open invite ↗','互动邀请函 ↗':'Invitation ↗',
+ '轻点二维码进入服务中心。转发邀请函链接，好友就能点击图中网址。':'Tap the QR code to enter. Share the invitation link so friends can use the links in the image.',
+ '邀请函链接已复制，可直接粘贴到微信。':'Invitation link copied. Paste it into WeChat.',
+ '请复制下方邀请函链接。':'Copy the invitation link below.',
  '返回终南集首页':'Back to Zhongnanji','终南集服务':'Zhongnanji services','API 接入教程':'API guide','API 接入教程 ↗':'API guide ↗',
  '终南集实用课程':'Zhongnanji tutorials','我的服务':'My tools','我的收藏':'Favorites','收藏':'Saved','取消收藏':'Remove from favorites',
  '咨询':'Support','咨询客服':'Contact support','登录 / 注册':'Sign in / Join','AI 模型服务中心':'AI Model Hub','搜索模型、厂商或规格':'Model, vendor or spec',
