@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8"><meta name="edition" content="206d60e33800c336"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8"><meta name="edition" content="4f620c051ac9084c"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#103b32">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; media-src 'self'; img-src 'self' data:; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
@@ -815,6 +815,7 @@ body.showHome{background:#061411;padding:0}
 #works button:focus-visible{color:#ffe1a8}
 #filmStart:focus-visible{outline-offset:-4px}
 #trackStage{--label:#b5462a;--glow:#9c533b7a;overflow:hidden;border:1px solid #efd99e42;background:linear-gradient(158deg,#183d34,#0b231e 75%);padding:0 5% 24px}
+#trackStage[data-track=together-2027]{--label:#cf3c26;--glow:#b3703575}
 #trackStage[data-track=changan]{--label:#bd8033;--glow:#a2864270}
 #trackStage[data-track=wall]{--label:#9d4031;--glow:#a54f4070}
 #trackStage[data-track=where]{--label:#227662;--glow:#48998769}
@@ -834,6 +835,27 @@ body.showHome{background:#061411;padding:0}
 #trackName{font:800 clamp(25px,2.55vw,38px)/1.4 var(--serif);color:#fff2d2;margin:10px 0 14px;text-wrap:balance}
 #trackShare{font-size:14px;min-height:42px;color:#cddbd0}
 #trackShare svg{width:16px;height:16px}
+.trackActions{display:flex;align-items:center;gap:2px 20px;flex-wrap:wrap}
+#trackDownload{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:14px;line-height:1;min-height:42px;color:#ffe4a9;white-space:nowrap;padding:0 12px;border:1px solid #d5af72a6;border-radius:6px;background:#dec08312}
+#trackDownload:hover{background:#f2c97d29;border-color:#fac87c}
+#trackDownload svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.filmScreen,.filmScreen video{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+#filmTools{position:absolute;inset:auto 0 0;padding:16px 8px 3px;display:flex;align-items:center;background:linear-gradient(transparent,#000c 65%,#000e);color:white;gap:6px;font:13px ui-monospace,monospace;transition:opacity .2s}
+#filmTools.faded{opacity:0;pointer-events:none}
+#filmTools button{width:42px;height:44px;flex:none;color:white}
+#filmTools button:hover{color:var(--gold)}
+#filmTools svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+#filmToggle svg{fill:currentColor;stroke:none}
+#filmToggle[aria-label=播放] path+path,#filmToggle[aria-label=暂停] path:first-child,#filmSound[aria-label=静音] path:last-child,#filmSound[aria-label=取消静音] path:nth-child(2){display:none}
+#filmSeek{flex:1;min-width:0;margin:0 4px;height:40px;cursor:pointer;background:linear-gradient(90deg,#ffda92 var(--pos,0%),#ffffff72 var(--pos,0%)) center / 100% 4px no-repeat}
+#filmSeek::-webkit-slider-thumb{appearance:none;width:13px;height:13px;background:#ffda92;border-radius:50%}
+#filmSeek::-moz-range-thumb{width:13px;height:13px;background:#ffda92;border:0;border-radius:50%}
+@media(max-width:520px){
+ #filmTools{padding-inline:2px;gap:3px;font-size:11px}
+ #filmTools button{width:36px}
+ .trackActions{gap:0 10px}
+ #trackDownload{font-size:13px;min-height:38px;padding-inline:9px}
+}
 .trackTime,.trackControls,#trackProblem{display:flex;align-items:center;justify-content:center;gap:16px}
 .trackTime{font:14px/1.5 ui-monospace,monospace;color:#d2ddd3}
 #trackSeek{width:100%;min-width:0;height:38px;cursor:pointer;background:linear-gradient(90deg,var(--gold) var(--played,0%),#d0e9d845 var(--played,0%)) center / 100% 4px no-repeat}
@@ -1226,6 +1248,33 @@ html.hasCard,html.hasCard body{overflow:hidden}
 #saveCardDialog .cardLinks #invitationOfficial{color:#074330;font-size:15px;font-weight:650}
 #saveCardDialog .cardLinks a:hover{color:#874e03}
 #saveCardDialog :focus-visible{outline:3px solid #b67929;outline-offset:2px}
+#saveCardDialog .cardPicture{width:min(100%,360px,36dvh)}
+#cardOfficialHit,#cardCodeHit{position:absolute;display:block;cursor:pointer;border-radius:4px}
+#cardOfficialHit{left:50%;width:42%;top:1.2%;height:7.4%}
+#cardOfficialHit:after{content:"";position:absolute;left:23%;width:74%;bottom:28%;border-bottom:1px solid #1e594b}
+#cardOfficialHit:hover,#cardOfficialHit:focus-visible{background:#ffe08932;box-shadow:inset 0 0 0 1px #8c681b}
+#cardCodeHit{left:24.5%;top:52.5%;width:51%;height:38.5%}
+#cardCodeHit:hover{box-shadow:0 0 0 3px #fbd18f,0 0 28px #fbd18f77}
+#saveCardImage[hidden]~a{display:none}
+#saveCardDialog #cardCenter{display:flex;align-items:center;justify-content:center;gap:12px;min-height:46px;margin-bottom:10px;background:linear-gradient(105deg,#e5bb75,#ffe5aa,#eac584);color:#07372e;letter-spacing:.12em;font:700 18px/1.3 "Songti SC","STSong",serif;border:1px solid #b38c4e;border-radius:7px}
+#cardCenter:after{content:"→";font:20px serif;transition:transform .2s}
+#cardCenter:hover:after{transform:translateX(5px)}
+#saveCardDialog .cardLinks #saveCardPdf{font-weight:600;font-size:13px}
+#saveCardDialog .cardLinks #invitationOfficial{display:none}
+#saveCardDialog .cardActions{margin-top:9px}
+@media(pointer:coarse){
+ #cardCodeHit{display:none}
+ #saveCardDialog .cardLinks #invitationOfficial{display:inline-flex}
+ #saveCardDialog .cardLinks #saveCardPdf{order:3;width:100%;justify-content:center}
+}
+@media(min-width:760px) and (min-height:601px){
+ #saveCardDialog{width:min(840px,92vw)}
+ #saveCardDialog .cardBody{grid-template-columns:1.18fr 1fr;align-items:center;gap:30px;padding:22px 25px}
+ #saveCardDialog .cardPicture{width:min(100%,59dvh)}
+ #saveCardDialog #cardCenter{margin-bottom:20px;min-height:53px;font-size:21px}
+ #saveCardDialog .cardActions{margin-block:20px 10px}
+ #saveCardDialog .cardLinks #invitationOfficial{display:inline-flex;flex-basis:100%;justify-content:center;font-size:17px}
+}
 @media(max-width:360px){
  #saveCardTitle{font-size:18px}
  #saveCardDialog .cardBody{padding:12px 12px 6px}
@@ -1238,36 +1287,58 @@ html.hasCard,html.hasCard body{overflow:hidden}
  #saveCardDialog .cardActions{grid-template-columns:repeat(auto-fit,minmax(115px,1fr))}
 }
 
-aside[data-ad-slot]{--brass:#ebc686;--forest:#153e31;grid-column:1/-1;min-width:0;margin:22px 0;color:#f9f2db;font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif}
-aside[data-ad-slot][hidden]{display:none!important}
+aside[data-ad-slot]{--brass:#ebc686;grid-column:1/-1;min-width:0;margin:22px 0;color:#f9f2db;font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif}
 aside[data-ad-slot=home]{width:min(1180px,88%);margin:32px auto 0}
-aside[data-ad-slot=prices]{--forest:#16413e}
-aside[data-ad-slot=works]{--forest:#314432;margin:26px 0 0}
-aside[data-ad-slot]>div{position:relative;display:grid;align-items:center;grid-template-columns:clamp(90px,13vw,158px) minmax(0,1fr) auto;gap:clamp(14px,2.8vw,42px);padding:18px 56px 18px 24px;isolation:isolate;overflow:hidden;border:1px solid #c399576b;border-radius:10px;background:radial-gradient(ellipse at 9% 90%,#b695501e,transparent 52%),linear-gradient(105deg,var(--forest),#09251f 68%,#11372e);box-shadow:inset 0 0 0 4px #17322877}
-aside[data-ad-slot]>div:before{content:"";position:absolute;z-index:-1;width:44%;height:230%;right:-8%;bottom:-178%;border-radius:50%;transform:rotate(-14deg);box-shadow:0 0 0 1px #e5bb781a,0 0 0 11px #0c3128,0 0 0 12px #e5bb781a,0 0 0 27px #0c3128,0 0 0 28px #e5bb7826}
-aside[data-ad-slot] svg{width:100%;height:auto;fill:none;stroke:var(--brass);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-aside[data-ad-slot] svg path:first-child{stroke:none;fill:#d5bc742b}
-aside[data-ad-slot] svg path:last-child{stroke-width:1;opacity:.74}
-aside[data-ad-slot] small{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--brass)}
-aside[data-ad-slot] small span{border:1px solid #cab27f99;border-radius:3px;padding:0 5px;line-height:17px}
-aside[data-ad-slot] small b{font-weight:500;letter-spacing:.09em}
-aside[data-ad-slot] h3{margin:6px 0 3px;font:700 clamp(19px,1.75vw,25px)/1.35 "Songti SC","STSong","SimSun",serif;letter-spacing:.03em}
-aside[data-ad-slot] p{font-size:14px;color:#c7d8ce;margin:0}
-aside[data-ad-slot] a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:5px;padding:0 19px;background:linear-gradient(115deg,#edd4a0,#d3ac6e);color:#102d24;font-weight:600;white-space:nowrap}
-aside[data-ad-slot] button{position:absolute;right:1px;top:1px;width:44px;height:44px;color:#e3d8bc;font:300 24px/1 sans-serif;border-radius:50%}
-aside[data-ad-slot] button:hover{background:#ffefbf16;color:#fff}
-aside[data-ad-slot] :focus-visible{outline:2px solid #f8da99;outline-offset:2px}
-aside[data-ad-slot] a:hover,#landing aside[data-ad-slot] a:hover{background:#ffdf9f;color:#102d24}
+aside[data-ad-slot=works]{margin:26px 0 0}
+.adFrame{--wash:#1e5443;position:relative;isolation:isolate;overflow:hidden;border:1px solid #c399577d;border-radius:12px;background:radial-gradient(ellipse at 8% 80%,var(--wash),transparent 65%),#0a2924;box-shadow:inset 0 0 0 4px #17322877}
+.adFrame[data-art=prices]{--wash:#1f495b}
+.adFrame{overflow:clip}
+#landing .adFrame button:is(:hover,:active){transform:none}
+.adFrame[data-art=works]{--wash:#62432c}
+.adFrame:before{content:"";position:absolute;z-index:-1;width:44%;height:230%;right:-8%;bottom:-172%;border-radius:50%;transform:rotate(-14deg);box-shadow:0 0 0 1px #e5bb7830,0 0 0 11px #0c3128,0 0 0 12px #e5bb7820,0 0 0 27px #0c3128,0 0 0 28px #e5bb7826}
+.adDeck{display:grid;touch-action:pan-y pinch-zoom}
+.adSlide{grid-area:1/1;display:grid;grid-template-columns:clamp(90px,13vw,158px) minmax(0,1fr) auto;align-items:center;gap:clamp(14px,2.8vw,42px);padding:20px 50px 16px 25px;visibility:hidden}
+.adSlide.isActive{visibility:visible}
+.adSlide svg{width:100%;height:auto;fill:none;stroke:var(--brass);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.adSlide svg path:first-child{stroke:none;fill:#d5bc742b}
+.adSlide svg path:last-child{stroke-width:1;opacity:.74}
+.adSlide small{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--brass)}
+.adSlide small span{border:1px solid #cab27f99;border-radius:3px;padding:0 5px;line-height:17px}
+.adSlide small b{font-weight:500;letter-spacing:.09em}
+.adSlide h3{margin:6px 0 3px;font:700 clamp(19px,1.75vw,25px)/1.35 "Songti SC","STSong","SimSun",serif;letter-spacing:.03em}
+.adSlide p{font-size:14px;color:#d7e5d9;margin:0}
+.adSlide a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:5px;padding:0 19px;background:linear-gradient(115deg,#edd4a0,#d3ac6e);color:#102d24;font-weight:600;white-space:nowrap}
+.adNav,.adControls{display:flex;align-items:center}
+.adNav{margin:0 24px;justify-content:space-between;border-top:1px solid #e5bb7838;min-height:55px}
+.adFrame button{color:#ffebc1;min-height:42px;min-width:42px;border-radius:6px}
+.adControls .adPrev,.adControls .adNext{font:27px/1 Georgia,serif;padding-bottom:4px}
+.adNum{font:14px/1.2 Georgia,serif;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.adPause{font:700 14px/1 sans-serif}
+.adPitch{padding:0 12px;border:1px solid #e5bb787a;background:#f6d48712;font-size:15px;font-weight:600;letter-spacing:.05em}
+.adPitch:after{content:'→'}
+.adFrame .adClose{position:absolute;right:0;top:0;font:300 24px/1 sans-serif}
+.adFrame button:hover,.adFrame button:focus-visible{background:#ffefbf20;color:#fff}
+.adFrame :focus-visible{outline:2px solid #f8da99;outline-offset:1px}
+.adSlide a:hover,#landing .adSlide a:hover{background:#ffdf9f;color:#102d24}
 @media(max-width:980px){aside[data-ad-slot=home]{width:91%}}
 @media(max-width:740px){
  aside[data-ad-slot=home]{width:89%;margin-top:20px}
- aside[data-ad-slot]>div{padding:14px 15px;gap:10px;grid-template-columns:1fr auto}
- aside[data-ad-slot]>div>div{grid-area:1/1/2/3}
- aside[data-ad-slot] small{padding-right:30px}
- aside[data-ad-slot] h3{font-size:18px;letter-spacing:0;margin:9px 0 4px}
- aside[data-ad-slot] p{font-size:13px}
- aside[data-ad-slot] svg{width:80px;grid-area:2/2;justify-self:end}
- aside[data-ad-slot] a{justify-self:start;font-size:14px;padding:0 15px;grid-area:2/1}
+ .adSlide{padding:14px 15px;gap:10px;grid-template-columns:1fr auto;align-content:space-between}
+ .adSlide>div{grid-area:1/1/2/3;align-self:start}
+ .adSlide small{padding-right:30px}
+ .adSlide h3{font-size:18px;letter-spacing:0;margin:9px 0 4px}
+ .adSlide p{font-size:13px}
+ .adSlide svg{width:80px;grid-area:2/2;justify-self:end}
+ .adSlide a{justify-self:start;font-size:14px;padding:0 15px;grid-area:2/1}
+ .adNav{margin:0 12px}
+ .adNav button{min-width:36px}
+ .adPitch{font-size:14px;padding:0 9px;gap:4px}
+ .adNum{font-size:13px;letter-spacing:.03em}
+}
+@media(max-width:365px){
+ .adNav{margin-inline:6px}
+ .adPitch{padding-inline:8px;font-size:13px}
+ .adPitch:after{display:none}
 }
 @media print{aside[data-ad-slot]{display:none!important}}
 </style>
@@ -1384,9 +1455,15 @@ aside[data-ad-slot] a:hover,#landing aside[data-ad-slot] a:hover{background:#ffd
    <div class="filmGrid">
     <div id="filmStage">
      <div class="filmScreen">
-      <video id="filmPlayer" controls preload="none" playsinline webkit-playsinline></video>
+      <video id="filmPlayer" controlslist="nodownload" draggable="false" disablepictureinpicture preload="none" playsinline webkit-playsinline></video>
       <button id="filmStart" type="button" aria-label="播放选中作品"><span>▶</span></button>
-      <div id="filmProblem" hidden><p>视频暂时没有加载成功</p><button id="retryFilm" type="button">重新加载</button><a id="openFilm" target="_blank" rel="noreferrer">打开视频文件 ↗</a></div>
+      <div id="filmTools" hidden>
+       <button id="filmToggle" type="button" aria-label="暂停"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l12-8Z"/><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button>
+       <span id="filmTime">00:00</span><input id="filmSeek" type="range" min="0" max="1" step="0.1" value="0" aria-label="影片播放进度" disabled><span id="filmLength"></span>
+       <button id="filmSound" type="button" aria-label="静音"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3Z"/><path d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path d="m16 9 6 6m0-6-6 6"/></svg></button>
+       <button id="filmFull" type="button" aria-label="全屏"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+      </div>
+      <div id="filmProblem" hidden><p>视频暂时没有加载成功</p><button id="retryFilm" type="button">重新加载</button></div>
      </div>
      <div class="filmInfo"><div><small id="filmKind"></small><h3 id="filmName"></h3><p id="filmCredit" hidden></p></div><div><button id="filmShare" type="button">分享作品</button><button id="filmNext" type="button">下一部 →</button></div></div>
      <p id="filmNote"></p><p id="filmStatus" role="status"></p>
@@ -1403,7 +1480,10 @@ aside[data-ad-slot] a:hover,#landing aside[data-ad-slot] a:hover{background:#ffd
       <div class="trackCaption">
        <small id="trackKind"></small>
        <h3 id="trackName"></h3>
-       <button id="trackShare" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14 20 4M11 4h9v9M7 7H4v13h13v-3"/></svg>分享作品</button>
+       <div class="trackActions">
+        <a id="trackDownload" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载 MP3</a>
+        <button id="trackShare" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14 20 4M11 4h9v9M7 7H4v13h13v-3"/></svg>分享作品</button>
+       </div>
       </div>
      </div>
      <div class="trackTime"><span id="trackElapsed">00:00</span><input id="trackSeek" type="range" min="0" max="1" step="1" value="0" aria-label="播放进度" disabled><span id="trackDuration"></span></div>
@@ -1634,12 +1714,15 @@ aside[data-ad-slot] a:hover,#landing aside[data-ad-slot] a:hover{background:#ffd
  <div class="cardBody">
   <div class="cardPicture">
    <img id="saveCardImage" alt="终南集山水邀请函，扫码观看数字入画开场并进入首页" width="960" height="1280" referrerpolicy="no-referrer">
+   <a id="cardOfficialHit" href="https://www.znyhai.com/zh-CN/home" aria-label="打开终南集工具官网 www.znyhai.com" target="_blank" rel="noopener noreferrer" title="打开工具官网 www.znyhai.com"></a>
+   <a id="cardCodeHit" href="#center" aria-label="进入终南集服务中心" title="进入终南集服务中心"></a>
    <div id="saveCardProblem" hidden>
     <span>邀请函暂时无法显示</span>
     <button type="button" id="saveCardRetry">重新加载</button>
    </div>
   </div>
   <div class="cardTools">
+   <a id="cardCenter" href="#center">进入服务链接</a>
    <p id="saveCardHelp"><strong>微信里长按邀请函</strong>，选择「保存图片」。iPhone 也可打开原图，点系统分享按钮，选择「存储图像」。</p>
    <div class="cardActions">
     <a href="./invitation.jpg" id="saveCardDownload" download="终南集·入画邀请函.jpg" target="_blank" rel="noopener noreferrer">
@@ -1652,6 +1735,7 @@ aside[data-ad-slot] a:hover,#landing aside[data-ad-slot] a:hover{background:#ffd
    <p id="saveCardStatus" role="status" aria-live="polite"></p>
    <div class="cardLinks">
     <a href="https://www.znyhai.com/zh-CN/home" id="invitationOfficial" target="_blank" rel="noopener noreferrer">www.znyhai.com ↗</a>
+    <a href="./invitation.pdf" id="saveCardPdf" download="终南集邀请函-电脑可点击版.pdf" target="_blank" rel="noopener noreferrer">下载电脑可点击版 PDF ↓</a>
     <a href="./invitation.jpg" id="saveCardOriginal" target="_blank" rel="noopener noreferrer">打开原图 ↗</a>
    </div>
   </div>
@@ -2378,7 +2462,7 @@ async function shareLink(model){
 function receiveLink(event){
  const params=new URLSearchParams(location.hash.slice(1));
  if(modal.open)modal.close();
- const home=['','#home','#intro','#works','#audio','#save'].includes(location.hash)||/^#(track|film)=/.test(location.hash);
+ const home=['','#home','#center','#intro','#works','#audio','#save','#advertise'].includes(location.hash)||/^#(track|film)=/.test(location.hash);
  document.body.classList.toggle('showHome',home);
  document.title=home?'终南集 · AI 模型服务中心':'终南集模型报价 · 2026 年 12 月报价';
  document.querySelector('meta[name="theme-color"]').content=home?'#071916':'#103b32';
@@ -2680,7 +2764,7 @@ if(location.protocol!=='file:'){
 
 })();
 
-window.ZNJ_TRACKS=[{"id":"2027","title":"二零二七，好运开机","duration":"05:07"},{"id":"changan","title":"长安走多远心都回来","duration":"02:16"},{"id":"wall","title":"城墙根","artist":"终南集","duration":"02:51"},{"id":"where","title":"到哪咧","duration":"04:30"},{"id":"youth","title":"少年强","duration":"04:17"}];
+window.ZNJ_TRACKS=[{"id":"together-2027","title":"二零二七，一起一起","duration":"03:56"},{"id":"2027","title":"二零二七，好运开机","duration":"05:07"},{"id":"changan","title":"长安走多远心都回来","duration":"02:16"},{"id":"wall","title":"城墙根","artist":"终南集","duration":"02:51"},{"id":"where","title":"到哪咧","duration":"04:30"},{"id":"youth","title":"少年强","duration":"04:17"}];
 (()=>{
  const valid=items=>Array.isArray(items)?items.filter(f=>f&&/^[a-z0-9-]+$/.test(f.id)&&f.title&&f.duration):[];
  const data=valid(window.ZNJ_FILMS),tracks=valid(window.ZNJ_TRACKS);
@@ -2737,7 +2821,7 @@ window.ZNJ_TRACKS=[{"id":"2027","title":"二零二七，好运开机","duration"
   stopTrack();
   problem.hidden=true;start.hidden=true;
   const local=++attempt;
-  if(!vid.getAttribute('src'))vid.src=$('openFilm').href;
+  if(!vid.getAttribute('src'))vid.src='./films/'+data[index].id+'.mp4';
   announce('正在加载影片…');
   vid.play().catch(e=>{
    if(local!==attempt||e.name==='AbortError')return;
@@ -2745,7 +2829,7 @@ window.ZNJ_TRACKS=[{"id":"2027","title":"二零二七，好运开机","duration"
    fail();
   });
  }
- function fail(){problem.hidden=false;start.hidden=true;announce('')}
+ function fail(){problem.hidden=false;start.hidden=true;tools.hidden=true;announce('')}
  function choose(i,autoplay=false){
   const f=data[i];
   if(!f)return;
@@ -2758,7 +2842,7 @@ window.ZNJ_TRACKS=[{"id":"2027","title":"二零二七，好运开机","duration"
    $('filmNote').textContent=f.note;
    $('filmIndex').textContent=String(i+1).padStart(2,'0')+' / '+String(data.length).padStart(2,'0');
    vid.poster='./films/'+f.id+'.jpg';vid.setAttribute('aria-label',[f.title,credit(f)].filter(Boolean).join(' · '));
-   $('openFilm').href='./films/'+f.id+'.mp4';problem.hidden=true;start.hidden=false;
+   problem.hidden=true;start.hidden=false;tools.hidden=true;
    start.setAttribute('aria-label','播放《'+f.title+'》');
    choices.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
    if(changed){
@@ -2778,10 +2862,56 @@ window.ZNJ_TRACKS=[{"id":"2027","title":"二零二七，好运开机","duration"
  vid.onerror=()=>{if(vid.error&&vid.getAttribute('src'))fail()};
  vid.onplay=()=>{if(panels[0].hidden)vid.pause();else stopTrack()};
  vid.onwaiting=()=>{if(!vid.paused)announce('正在缓冲…')};
- vid.onplaying=()=>{start.hidden=problem.hidden=true;announce('')};
- vid.onended=()=>{start.hidden=false;announce('已播完，可重看或选择下一部')};
+ vid.onplaying=()=>{start.hidden=problem.hidden=true;tools.hidden=false;announce('');showTools()};
+ vid.onended=()=>{start.hidden=false;tools.hidden=true;announce('已播完，可重看或选择下一部')};
  vid.onpause=()=>{if(!vid.ended)announce('')};
  $('filmShare').onclick=()=>copy('film='+data[index].id,status);
+ // Custom controls avoid browser file menus. Public MP4 playback is not DRM.
+ const screen=vid.parentElement,tools=$('filmTools'),bar=$('filmSeek'),full=$('filmFull');
+ for(const name of ['contextmenu','dragstart'])screen.addEventListener(name,e=>e.preventDefault());
+ let hideTimer;
+ function showTools(){
+  tools.classList.remove('faded');
+  clearTimeout(hideTimer);
+  if(!vid.paused)hideTimer=setTimeout(()=>{
+   if(!vid.paused&&!tools.querySelector(':focus-visible'))tools.classList.add('faded');
+  },3000);
+ }
+ function setFilmState(){
+  $('filmToggle').setAttribute('aria-label',vid.paused?'播放':'暂停');
+  showTools();
+ }
+ function updateFilm(){
+  const t=vid.currentTime,d=vid.duration;
+  bar.disabled=!Number.isFinite(d)||!d;
+  bar.max=bar.disabled?1:d;bar.value=t;
+  $('filmTime').textContent=stamp(t);
+  $('filmLength').textContent=bar.disabled?'--:--':stamp(d);
+  bar.style.setProperty('--pos',(bar.disabled?0:100*t/d)+'%');
+  bar.setAttribute('aria-valuetext',stamp(t)+' / '+$('filmLength').textContent);
+ }
+ for(const name of ['timeupdate','durationchange','loadedmetadata'])vid.addEventListener(name,updateFilm);
+ for(const name of ['play','pause'])vid.addEventListener(name,setFilmState);
+ for(const name of ['pointermove','pointerdown','focusin','focusout','pointerleave'])screen.addEventListener(name,showTools);
+ bar.oninput=()=>{if(!bar.disabled)vid.currentTime=Number(bar.value)};
+ $('filmToggle').onclick=()=>vid.paused?play():vid.pause();
+ vid.onclick=e=>{
+  if(e.pointerType==='touch'&&!vid.paused){showTools();return}
+  $('filmToggle').click();
+ };
+ $('filmSound').onclick=()=>{vid.muted=!vid.muted};
+ vid.onvolumechange=()=>$('filmSound').setAttribute('aria-label',vid.muted?'取消静音':'静音');
+ full.hidden=!(screen.requestFullscreen&&document.fullscreenEnabled||vid.webkitEnterFullscreen);
+ full.onclick=async()=>{
+  try{
+   if(document.fullscreenElement)await document.exitFullscreen();
+   else if(screen.requestFullscreen&&document.fullscreenEnabled)await screen.requestFullscreen();
+   else vid.webkitEnterFullscreen();
+  }catch{announce('当前浏览器无法切换全屏，请在系统浏览器中打开。')}
+ };
+ document.addEventListener('fullscreenchange',()=>{
+  full.setAttribute('aria-label',document.fullscreenElement===screen?'退出全屏':'全屏');showTools();
+ });
 
  const audio=$('trackPlayer'),toggle=$('trackToggle'),seek=$('trackSeek'),stage=$('trackStage');
  const message=$('trackStatus'),trouble=$('trackProblem');
@@ -2835,6 +2965,9 @@ window.ZNJ_TRACKS=[{"id":"2027","title":"二零二七，好运开机","duration"
    $('trackKind').textContent='曲目 '+pad(i+1)+(track.artist?'　/　'+track.artist:'');
    $('trackIndex').textContent=pad(i+1)+' / '+pad(tracks.length);
    $('openTrack').href='./tracks/'+track.id+'.mp3';
+   $('trackDownload').href=$('openTrack').href;
+   $('trackDownload').download=track.title+'.mp3';
+   $('trackDownload').setAttribute('aria-label','下载《'+track.title+'》MP3');
    rows.forEach((row,k)=>row.setAttribute('aria-pressed',String(k===i)));
    if(changed){reveal(stage.querySelector('.trackCaption'),10,0);reveal(stage.querySelector('.vinyl'),-9,0)}
    progress();
@@ -2953,6 +3086,12 @@ window.ZNJ_TRACKS=[{"id":"2027","title":"二零二七，好运开机","duration"
  const status=$('saveCardStatus'),root=document.documentElement;
  const needsSaveHelp=/MicroMessenger|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
  if(needsSaveHelp)for(const fast of document.querySelectorAll('.qrFast'))fast.hidden=true;
+ if(matchMedia('(pointer:fine)').matches&&!needsSaveHelp){
+  $('saveCardHelp').textContent='点击右上角网址前往工具官网。转发给电脑用户时，请下载带链接的 PDF。';
+  for(const fast of document.querySelectorAll('.qrFast')){
+   fast.href='./invitation.pdf';fast.download='终南集邀请函-电脑可点击版.pdf';fast.textContent='电脑可点击版 PDF ↓';
+  }
+ }
  share.hidden=true;
  const note=text=>{status.textContent=text};
  const manual='当前浏览器无法直接分享图片。请长按图片或下载原图，再从相册或文件中分享。';
@@ -3025,6 +3164,13 @@ window.ZNJ_TRACKS=[{"id":"2027","title":"二零二七，好运开机","duration"
   if(box.close)box.close();
   else{box.removeAttribute('open');restore()}
  }
+ for(const a of [$('cardCenter'),$('cardCodeHit')])a.onclick=event=>{
+  if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  event.preventDefault();
+  direct=false;opener=null;dismiss();
+  if(location.hash==='#center')window.scrollTo(0,0);
+  else location.hash='center';
+ };
  box.addEventListener('close',restore);
  close.onclick=dismiss;
  box.addEventListener('click',event=>{
@@ -3103,38 +3249,134 @@ window.ZNJ_TRACKS=[{"id":"2027","title":"二零二七，好运开机","duration"
   if(text)node.textContent=text;
   return node;
  }
- function render(node){
-  const slot=node.dataset.adSlot,ad=placements[slot];
-  if(!canShow(slot,ad)){node.hidden=true;return}
-  if(node.childElementCount){node.hidden=false;return}
-  const base='https://www.znyhai.com/zh-CN/';
-  const url=new URL(tagged(base+ad.target,'ad_'+slot));
-  if(url.origin!=='https://www.znyhai.com'||url.username||url.password||!url.pathname.startsWith('/zh-CN/'))return;
-  const body=element('div'),label=element('small'),copy=element('div');
-  label.append(element('span','广告'),element('b','终南集 · '+ad.section));
-  copy.append(label,element('h3',ad.title),element('p',ad.text));
-  const link=element('a',ad.action+' ↗');
-  link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';
-  const close=element('button','×');
-  close.type='button';close.setAttribute('aria-label','关闭'+ad.section+'广告');
-  close.title='本次浏览不再显示此广告';
+ const slotNames={home:'首页',works:'作品区',prices:'报价页'};
+ const playlists={home:['home','works','prices'],prices:['prices','home','works'],works:['works','prices','home']};
+ function inquire(slot){
+  if(!modal.showModal){location.assign('./service.jpg');return}
+  detail=null;modal.dataset.panel='contact';
+  const chosen=slotNames[slot]||'首页、报价页或作品区';
+  openModal('<h2 id="dialog-title">广告投放咨询</h2>',
+   '<div class="support adInfo"><section class="wechatHelp"><img src="./service.jpg" alt="终南集微信客服二维码" width="888" height="1140">'+
+   '<div><h3>让更多人看到你的品牌</h3><p>可在首页、报价页或作品区轮播展示产品、服务和活动。</p>'+
+   '<p>用微信扫码或长按识别，告诉客服你想推广的内容、展示位置和日期。</p>'+
+   '<a href="./service.jpg" download="终南集微信客服.jpg">保存客服二维码 ↓</a></div></section>'+
+   '<section><h3>可以这样问</h3><p>我想在终南集'+chosen+'投广告，推广新品。请问近期有哪些档期？费用怎么算？需要提供什么素材？</p>'+
+   '<p>价格、排期和素材要求由客服确认。</p></section></div>');
+ }
+ function button(cls,text,label){
+  const b=element('button',text);
+  b.className=cls;b.type='button';b.title=label;b.setAttribute('aria-label',label);
+  return b;
+ }
+ function carousel(node){
+  const slot=node.dataset.adSlot;
+  const frame=element('div'),deck=element('div'),nav=element('div');
+  const close=button('adClose','×','本次浏览关闭'+slotNames[slot]+'广告');
+  const pitch=button('adPitch','我要投广告','我要投广告');
+  pitch.setAttribute('aria-haspopup','dialog');
+  const prev=button('adPrev','‹','上一条广告'),next=button('adNext','›','下一条广告');
+  const count=element('span'),pause=button('adPause','Ⅱ','暂停轮播');
+  const controls=element('div');
+  frame.className='adFrame';deck.className='adDeck';nav.className='adNav';controls.className='adControls';
+  count.className='adNum';controls.append(prev,count,next,pause);nav.append(controls,pitch);
+  frame.append(deck,nav,close);node.append(frame);
+  node.setAttribute('aria-label',slotNames[slot]+'广告轮播');node.setAttribute('aria-roledescription','轮播');
+  let items=[],index=0,timer,visible=false,paused=reduced.matches,hover=false,drag=null;
+  function schedule(){
+   clearTimeout(timer);
+   const canRun=visible&&!hover&&!paused&&!drag&&!node.hidden&&!document.hidden&&items.length>1
+       &&!document.querySelector('dialog[open]')&&!deck.matches(':focus-within');
+   frame.classList.toggle('adRunning',canRun);
+   if(canRun)timer=setTimeout(()=>step(1),5600);
+  }
+  function paint(direction){
+   deck.replaceChildren();
+   items.forEach(id=>{
+    const ad=placements[id],slide=element('div'),label=element('small'),copy=element('div');
+    slide.className='adSlide';slide.dataset.art=id;
+    label.append(element('span','广告'),element('b','终南集 · '+ad.section));
+    copy.append(label,element('h3',ad.title),element('p',ad.text));
+    const link=element('a',ad.action+' ↗');
+    link.href=tagged(ad.target,'ad_'+slot);link.target='_blank';link.rel='noopener noreferrer';
+    slide.append(draw(id),copy,link);deck.append(slide);
+   });
+   display(direction);
+  }
+  function display(direction){
+   frame.dataset.art=items[index];
+   [...deck.children].forEach((slide,i)=>{
+    slide.inert=i!==index;slide.setAttribute('aria-hidden',String(i!==index));
+    slide.classList.toggle('isActive',i===index);
+    if(i===index&&direction&&!reduced.matches&&slide.animate)
+     slide.animate([{opacity:.18,transform:'translateX('+(direction*22)+'px)'},{opacity:1,transform:'none'}],{duration:410,easing:'cubic-bezier(.18,.72,.25,1)'});
+   });
+   count.textContent=String(index+1).padStart(2,'0')+' / '+String(items.length).padStart(2,'0');
+   controls.hidden=items.length<2;
+   pause.textContent=paused?'▶':'Ⅱ';pause.title=paused?'开始轮播':'暂停轮播';
+   pause.setAttribute('aria-label',pause.title);
+   schedule();
+  }
+  function step(direction){
+   if(!items.length)return;
+   index=(index+direction+items.length)%items.length;display(direction);
+  }
+  function refresh(){
+   const current=playlists[slot].filter(id=>canShow(slot,placements[id]));
+   node.hidden=!current.length;
+   if(current.join()!==items.join()){
+    items=current;index=0;
+    if(items.length)paint(0);else deck.replaceChildren();
+   }
+   schedule();
+  }
   close.onclick=()=>{
-   closed.add(slot);node.hidden=true;
+   closed.add(slot);
    try{sessionStorage.setItem(key(slot),'1')}catch{}
+   refresh();
   };
-  node.setAttribute('aria-label','广告 · '+ad.section);
-  body.append(draw(slot),copy,link,close);
-  node.append(body);node.hidden=false;
+  pitch.onclick=()=>inquire(slot);
+  prev.onclick=()=>step(-1);next.onclick=()=>step(1);
+  pause.onclick=()=>{paused=!paused;hover=false;display(0)};
+  node.onkeydown=e=>{
+   if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+   e.preventDefault();if(deck.contains(e.target))next.focus({preventScroll:true});
+   step(e.key==='ArrowLeft'?-1:1);
+  };
+  deck.onpointerenter=e=>{if(e.pointerType==='mouse'){hover=true;schedule()}};
+  deck.onpointerleave=()=>{hover=false;schedule()};
+  node.onfocusin=schedule;node.onfocusout=()=>queueMicrotask(schedule);
+  frame.ontouchstart=e=>{
+   drag=e.touches.length===1?e.touches[0]:null;schedule();
+  };
+  frame.ontouchend=e=>{
+   const start=drag;drag=null;
+   if(start){
+    const end=e.changedTouches[0],dx=end.clientX-start.clientX,dy=end.clientY-start.clientY;
+    if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.4)step(dx<0?1:-1);
+   }
+   schedule();
+  };
+  frame.ontouchcancel=()=>{drag=null;schedule()};
+  reduced.addEventListener?.('change',event=>{if(event.matches){paused=true;display(0)}});
+  if('IntersectionObserver' in window){
+   new IntersectionObserver(entries=>{visible=entries[0].intersectionRatio>=.25;schedule()},{threshold:[0,.25]}).observe(node);
+  }else visible=true;
+  return refresh;
  }
- function refresh(){
-  document.querySelectorAll('aside[data-ad-slot]').forEach(node=>{
-   try{render(node)}catch{node.hidden=true}
-  });
+ const refreshers=[...document.querySelectorAll('aside[data-ad-slot]')].map(carousel);
+ function refresh(){refreshers.forEach(run=>run())}
+ function direct(){
+  refresh();
+  if(location.hash==='#advertise'&&!modal.open)inquire('');
  }
- refresh();
+ modal.addEventListener('close',()=>{
+  if(location.hash==='#advertise'&&!modal.open)history.replaceState(history.state,'','#center');
+ });
+ new MutationObserver(refresh).observe(document.body,{attributes:true,attributeFilter:['open'],subtree:true});
  window.addEventListener('pageshow',refresh);
- window.addEventListener('hashchange',refresh);
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+ window.addEventListener('hashchange',direct);
+ document.addEventListener('visibilitychange',refresh);
+ direct();
 })();
 </script>
 </body></html>
