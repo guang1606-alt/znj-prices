@@ -177,7 +177,7 @@ function parse(date, body) {
     for (const text of lines.slice(start+3, starts[sectionIndex+1])) {
       if (!/[。？！!?]$/.test(text)) {
         if (text.length > 64 || /^\d+\s*项$/.test(text)) throw Error('公告标签格式异常');
-        if (!/→$|^(?:重磅|上新|扩容|升级|·)$/.test(text)) labels.push(text);
+        if (!/→$|^(?:重磅|上新|扩容|升级|首发|开放|全员开放|·)$/.test(text)) labels.push(text);
         continue;
       }
       const fallback = (/修复/.test(title) ? '修复' : '更新') + ' ' + (items.length + 1);
@@ -196,6 +196,12 @@ function parse(date, body) {
 function cover(first) {
   const lead = first.title;
   const facts = lead + ' ' + first.text;
+  if (/3D 模型生成/.test(lead) && /文字或图片生成 3D 模型/.test(first.text) && /在线交互预览与标准 GLB 文件导出/.test(first.text)) return {
+    theme:'tools', headline:'一张图，\n生成 3D 模型',
+    deck:'用文字或图片生成 3D 模型，在线旋转查看，还能导出 GLB 文件。',
+    steps:['准备一张有权使用的物品照片，或写一段外形描述。','打开 3D 创作工作台，选好模型，先确认费用再生成。','旋转预览模型，检查背面和边缘，满意后导出 GLB 文件。'],
+    ending:'把模型转一圈，看看照片里没拍到的那一面。'
+  };
   if (facts.includes('长片复刻') && /唱歌.*口型/.test(facts) && /上传.*进度/.test(facts)) return {
     theme:'video', headline:'歌声落下，\n口型跟上',
     deck:'长片复刻能看大文件上传进度，也能对齐出镜唱歌的口型。',
@@ -258,7 +264,7 @@ function cover(first) {
     if (deck.length > 37) deck = '本期重点和使用条件，一起看清楚';
   }
   if (deck.length <= 18 && !/支持|新增|上线|升级/.test(deck)) {
-    const feature = first.text.split(/[，。；]/)[0];
+    const feature = first.text.replace(/[。？！]$/,'');
     if (/^(?:支持|新增|可)/.test(feature) && deck.length + feature.length <= 36) deck += ' ' + feature;
   }
   return {theme, headline, deck: deck.replace(/[。？！]$/,'') + '。', steps:rest, ending};
@@ -270,13 +276,13 @@ function compose(date, all) {
   const main = cover(all[0].items[0]);
   const stats = [
     stat(count + ' 项','本期更新'),
-    ...all.slice(0,4).map(s => stat(s.items.length + ' 项', s.title))
+    ...all.slice(0,5).map(s => stat(s.items.length + ' 项', s.title))
   ];
   if (stats.length < 3) stats.push(stat(date.slice(5).replace('-','.'), '更新日期'));
   // Retain complete items, including their caveats. The badges always count
   // the full bulletin, even if the poster only contains selected highlights.
   const sections = all.map(s => {
-    const quota = Math.max(2, Math.floor(16 / all.length));
+    const quota = count <= 16 ? count : Math.max(2, Math.floor(16 / all.length));
     const items = s.items.slice(0,quota);
     return {title:s.title + (items.length < s.items.length ? ' · 精选' : ''), items};
   });

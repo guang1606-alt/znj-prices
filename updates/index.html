@@ -158,6 +158,12 @@ dialog>p{padding:9px 12px calc(9px + env(safe-area-inset-bottom));text-align:cen
  .hero .button{font-size:13px;padding-inline:5px}
  .viewbar{gap:11px;padding-inline:13px}
 }
+@media(max-width:680px){
+ #stats:has(>div:nth-child(6)){display:grid;grid-template-columns:repeat(3,1fr);row-gap:12px}
+ #stats:has(>div:nth-child(6))>div:nth-child(4):before{display:none}
+}
+html[lang="en"] #originalLanguage{display:block;color:var(--gold);font-size:14px;margin:12px 0}
+#originalLanguage,html[lang="en"] #originalLanguage[hidden]{display:none}
 .znLang,header .znLang,#landing .znLang,#scrollArt .znLang{display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;border:1px solid #bda06999;background:#0a322b;color:#ffe0a4;font:600 13px/1.2 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;padding:8px 11px;min-height:36px;border-radius:22px;letter-spacing:0;white-space:nowrap;flex:none}
 .znLang:before{content:'';width:16px;height:16px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.4'%3E%3Ccircle cx='10' cy='10' r='9'/%3E%3Cellipse cx='10' cy='10' rx='4' ry='9'/%3E%3Cpath d='M1 10h18'/%3E%3C/svg%3E") center/100% no-repeat}
 .znLang:hover{filter:brightness(1.25)}
@@ -305,6 +311,7 @@ header .bar>.znLang{margin-left:14px}
   </nav>
 </div>
 <p id="warning" role="status">正在载入更新…</p>
+<p id="originalLanguage" lang="en" hidden>This update is available in the original Chinese.</p>
 <noscript><p>请在浏览器中启用 JavaScript，或到 <a href="https://www.znyhai.com/zh-CN/home">终南集官网</a> 查看公告。</p></noscript>
 <article hidden>
   <div class="hero">
@@ -468,6 +475,12 @@ header .bar>.znLang{margin-left:14px}
     const match = issues.findIndex(item => item.date === hash);
     const index = Math.max(0, match);
     issue = issues[index];
+    const untranslated = !window.hasBriefTranslation?.(issue);
+    $('#originalLanguage').hidden = !untranslated;
+    for (const el of document.querySelectorAll('h1,#deck,#stats,#sections,#steps,#ending,#copyText')) {
+      if (untranslated) el.lang='zh-CN';
+      else el.removeAttribute('lang');
+    }
     if (dialog.open) dialog.close();
     $('#toast').hidden = true;
     $('#warning').hidden = !hash || match >= 0;
@@ -506,7 +519,8 @@ header .bar>.znLang{margin-left:14px}
     $('article').hidden = false;
   }
   addEventListener('hashchange', () => { render(); window.scrollTo(0,0); });
-  render();
+  addEventListener('briefTranslationsReady', render, {once:true});
+  addEventListener('DOMContentLoaded', () => { if (!issue) render(); }, {once:true});
 })();
 </script>
 <script>;(()=>{
@@ -568,6 +582,8 @@ Object.assign(EN,{
  '查看往期公告，保存长图与朋友圈文案。':'Browse past updates and save posts for WeChat Moments.',
  '查看本期':'Read more',
  '换台设备，进度还在':'Switch devices, keep your progress',
+ '一张图，生成 3D 模型':'One image, one 3D model',
+ '用文字或图片生成 3D 模型，在线旋转查看，还能导出 GLB 文件。':'Create a 3D model from text or an image, rotate it in your browser and export it as a GLB file.',
  '电脑上提交的那段视频还在生成？出门后，用手机打开原会话接着看。':'Started a video on your computer? Open the same chat on your phone to check its progress.',
  '终南集官网 · 创作工具':'Zhongnanji · Creative tools',
  '你想先做哪件事？':'Where would you like to start?',
@@ -978,6 +994,71 @@ EN_RULES.push(
   [/^(\d{4}-\d{2}-\d{2}) 终南集本期长图$/g,'Zhongnanji poster, $1']
 );
 
+// English text for the verified Jan 1 issue. The downloadable images and text are the Chinese originals.
+Object.assign(EN,{
+  "一张图，\n生成 3D 模型": "One image,\none 3D model",
+  "一张图，生成 3D 模型": "One image, one 3D model",
+  "一张图，生成 3D 模型 · 2027-01-01 · 终南集每日更新": "One image, one 3D model · 2027-01-01 · Zhongnanji updates",
+  "用文字或图片生成 3D 模型，在线旋转查看，还能导出 GLB 文件。": "Create a 3D model from text or an image, rotate it in your browser and export it as a GLB file.",
+  "准备一张有权使用的物品照片，或写一段外形描述。": "Choose a photo of an object you have permission to use, or describe the object’s shape in words.",
+  "打开 3D 创作工作台，选好模型，先确认费用再生成。": "Open the 3D workspace, select a model and check the cost before generating.",
+  "旋转预览模型，检查背面和边缘，满意后导出 GLB 文件。": "Rotate the preview to inspect the back and edges. When you’re happy with the result, export the GLB file.",
+  "把模型转一圈，看看照片里没拍到的那一面。": "Spin the model around to see the side your photo didn’t capture.",
+  "14 项": "14",
+  "本期更新": "Total updates",
+  "3 项": "3",
+  "重磅升级": "Upgrades",
+  "1 项": "1",
+  "模型与线路": "Models & routes",
+  "5 项": "5",
+  "体验优化": "Improvements",
+  "4 项": "4",
+  "问题修复": "Fixes",
+  "开发者 / API": "Developers / API",
+  "AI 3D 模型生成（文生/图生 3D）工作台上线": "A new workspace for text-to-3D and image-to-3D generation",
+  "新增独立 3D 创作工作台，首发支持 Tripo V3.1、Tripo P2、Seed3D 3.0 与 Hyper3D Rodin 2.5 四款主流模型；支持文字或图片生成 3D 模型、在线交互预览与标准 GLB 文件导出，作品库与团队空间同步支持。": "At launch, the new 3D workspace supports Tripo V3.1, Tripo P2, Seed3D 3.0 and Hyper3D Rodin 2.5. Generate a 3D model from text or an image, inspect it in an interactive online preview and export a standard GLB file. The project library and team spaces now support 3D work too.",
+  "AI 编导面向全员开放，新增实拍混剪与新年对联": "AI Director opens to everyone with live-action editing and New Year couplets",
+  "上传商品图并输入一句想法，AI 编导即可规划分镜并输出带货视频与商品图片；现面向全体用户开放，同步上线实拍直剪混剪、策划文档协作与新年对联创作体验。": "Upload a product photo and describe your idea in a sentence. AI Director can plan a storyboard and produce a promotional video and product images. All users can now edit and combine live-action footage, collaborate on planning documents and write New Year couplets.",
+  "互动剧「章内多手势解谜」面向全员开放": "Gesture puzzles for every interactive drama creator",
+  "互动剧新增章内多手势解谜玩法并正式向全体创作者开放，观众可在剧情推进中通过多种手势触发线索与分支结局，让互动故事更具沉浸感。": "All creators can now add puzzles within a chapter. Viewers can use different gestures as the story unfolds to uncover clues and unlock alternate endings.",
+  "通义千问 3.5 图像": "Qwen 3.5 Image",
+  "阿里云新一代文生图与持续编辑模型正式上线，支持 1K/2K 清晰度、7 种常用比例与最多 10 张参考图融合；提供原生透明底出图与高保真一致编辑，适合电商海报、贴纸与多轮改图。": "Alibaba Cloud’s new model generates images from text and supports successive edits. Choose 1K or 2K resolution and seven common aspect ratios, and blend up to 10 reference images. Native transparent backgrounds and consistent, high-fidelity edits make it useful for product posters, stickers and multiple rounds of revisions.",
+  "剪辑": "Video editing",
+  "智能剪辑新增区域模糊、调色滤镜与双语字幕。支持隐私区域模糊、导入自定义调色文件与变速曲线调节，并新增一键空镜与跨素材检索，成片精修更高效。": "Smart Editing adds selective blur, color filters and bilingual subtitles. Blur private details, import custom color grading files, adjust speed curves, add cutaways in one click and search across media files.",
+  "智能体": "AI agent",
+  "通用智能体预览面板支持视频播放与媒体快览。待确认卡片上方新增媒体快览条，右侧预览面板原生支持视频播放与会话产物直达，查阅中间成果更省心。": "The general-purpose agent now shows a media preview strip above cards awaiting confirmation. Play videos directly in the right-hand preview panel and open files from the conversation to check work in progress.",
+  "反馈": "Feedback",
+  "我的反馈支持在原记录内连续图文追评。提交反馈后可在同一记录内继续补充文字与截图，收到回复后点击站内通知即可直达原对话。": "Add text and screenshots to an existing thread in My Feedback. When you get a reply, select the notification on the site to return to the original conversation.",
+  "广场": "Model catalog",
+  "模型广场品牌归类更清晰，规格提示同步完善。19 款模型按所属品牌重新归类并补齐品牌图标，部分选项新增清晰的规格与能力提示，挑选模型更直观。": "The catalog now groups 19 models by brand and includes their brand icons. Selected options also have clearer descriptions of their specifications and capabilities.",
+  "漫剧": "Motion comics",
+  "漫剧工坊上线官方技能库与全屏制作体验。漫剧工坊补充官方精选技能并升级全屏工作台，分镜配音与直接制作流程更加顺畅连贯。": "The Motion Comics Studio now includes a library of curated official skills and an updated full-screen workspace. Record voiceovers for storyboard shots and move straight into production.",
+  "修复 1": "Fix 1",
+  "移动端无限画布双指缩放偶发闪退重载 —— 已修。": "Fixed an occasional crash and reload when pinching to zoom in Infinite Canvas on mobile.",
+  "修复 2": "Fix 2",
+  "输入框 @ 引用素材剪切丢失、字符粘连及复制节点残留旧结果 —— 已修。": "Fixed missing @ media references after cutting text, characters running together and old results remaining in copied nodes.",
+  "修复 3": "Fix 3",
+  "长时间深度思考对话与大体积视频交付偶发中断 —— 已修。": "Fixed occasional interruptions during extended reasoning chats and delivery of large video files.",
+  "修复 4": "Fix 4",
+  "智能剪辑自定义调色上传覆盖与视频封面加载异常 —— 已修。": "Fixed issues with custom color grading uploads overwriting one another and video thumbnails failing to load in Smart Editing.",
+  "开放接口新增 /v1/3d 3D 模型生成端点。模型广场、API 密钥权限、调用日志、账单明细与多语言接口文档均已同步支持 3D 模态，命令行工具一键接入向导同步升级。": "The public API now includes the /v1/3d endpoint for generating 3D models. The model catalog, API key permissions, request logs, billing details and multilingual API documentation all support 3D. The CLI’s one-click setup wizard has also been updated.",
+  "🚀 今日更新速递｜终南集 01.01\n一张图，生成 3D 模型。本期共 14 项更新，挑几项说说。\n\n1、【AI 3D 模型生成（文生/图生 3D）工作台上线】新增独立 3D 创作工作台，首发支持 Tripo V3.1、Tripo P2、Seed3D 3.0 与 Hyper3D Rodin 2.5 四款主流模型；支持文字或图片生成 3D 模型、在线交互预览与标准 GLB 文件导出，作品库与团队空间同步支持。\n2、【AI 编导面向全员开放，新增实拍混剪与新年对联】上传商品图并输入一句想法，AI 编导即可规划分镜并输出带货视频与商品图片；现面向全体用户开放，同步上线实拍直剪混剪、策划文档协作与新年对联创作体验。\n3、【通义千问 3.5 图像】阿里云新一代文生图与持续编辑模型正式上线，支持 1K/2K 清晰度、7 种常用比例与最多 10 张参考图融合；提供原生透明底出图与高保真一致编辑，适合电商海报、贴纸与多轮改图。\n4、【剪辑】智能剪辑新增区域模糊、调色滤镜与双语字幕。支持隐私区域模糊、导入自定义调色文件与变速曲线调节，并新增一键空镜与跨素材检索，成片精修更高效。\n5、移动端无限画布双指缩放偶发闪退重载 —— 已修。\n6、【API】开放接口新增 /v1/3d 3D 模型生成端点。模型广场、API 密钥权限、调用日志、账单明细与多语言接口文档均已同步支持 3D 模态，命令行工具一键接入向导同步升级。\n\n更多详见 P1\n\n🔥 终南集人工智能聚合平台\n🎬 视频、音频、图片、漫剧和无限画布\n🛠️ 查模型报价、学 API 接入、找实用课程\n平权时代，AI 的问题交给 AI。\n👉 www.znyhai.com": "🚀 Zhongnanji · Jan 1\nTurn a single image into a 3D model. Here are six highlights from today’s 14 updates.\n\n1. The new 3D workspace supports Tripo V3.1, Tripo P2, Seed3D 3.0 and Hyper3D Rodin 2.5. Start with text or an image, rotate the model online and export a standard GLB file. Your project library and team spaces support 3D too.\n2. AI Director is open to everyone. Give it a product photo and a one-line idea to get a storyboard, promotional video and product images. You can also edit and mix live-action footage, collaborate on planning documents and write New Year couplets.\n3. Alibaba Cloud’s Qwen 3.5 Image supports text-to-image generation, successive edits, 1K and 2K resolution, seven aspect ratios and up to 10 reference images. Create transparent backgrounds and keep details consistent across edits for posters and stickers.\n4. Smart Editing adds selective blur for private details, color filters, custom color grading files, bilingual subtitles, speed curves, one-click cutaways and search across media files.\n5. Infinite Canvas on mobile now handles pinch-to-zoom without the intermittent crash and reload.\n6. Generate 3D models with /v1/3d. The model catalog, API key permissions, request logs, billing details and multilingual API docs all support 3D. The CLI setup wizard has also been updated.\n\nSee the first image for details.\n\n🔥 Zhongnanji AI platform\n🎬 Video, audio, images, motion comics and Infinite Canvas\n🛠️ Compare model prices, connect an API and explore tutorials.\nAI for everyone. Let AI do the work.\n👉 www.znyhai.com",
+  "查看长图": "Poster (CN)",
+  "本期长图": "Poster (CN)",
+  "查看公告原图": "Original (CN)",
+  "公告原图": "Original (CN)",
+  "下载原图": "Download (CN)",
+  "下载文本": "Download text (CN)",
+  "2027-01-01 终南集公告原图": "Zhongnanji announcement in Chinese, Jan 1, 2027",
+  "2027-01-01 终南集本期长图": "Zhongnanji poster in Chinese, Jan 1, 2027",
+  "微信中可长按图片保存到相册，发朋友圈时配上本期文案。": "In WeChat, press and hold the image to save it. The image is in Chinese. Copy the post from this page to share it on Moments."
+});
+window.hasBriefTranslation=issue=>Boolean(EN[issue.copy] && EN[issue.headline] && EN[issue.deck] &&
+ issue.sections.every(section=>section.items.every(item=>EN[item.text] || !/[一-鿿]/.test(item.text))));
+window.dispatchEvent(new Event('briefTranslationsReady'));
+
+ const story=document.querySelector('.zn-story');
+ if(story&&(!EN[story.querySelector('h2').textContent]||!EN[story.querySelector('p').textContent]))story.lang='zh-CN';
  Object.assign(EN,{'实用课程':'Tutorials','AI 应用超市':'AI apps','终南集 AI 模型服务中心':'Zhongnanji AI Model Hub','平权时代，AI 的问题交给 AI':'AI for everyone. Let AI do the work.'});
  EN_RULES.unshift([/^按(Token|秒|次|万字|万计费字符)（(\d+)）$/,(_,u,n)=>({Token:'Tokens','秒':'Seconds','次':'Jobs','万字':'10K chars','万计费字符':'10K chars'}[u])+' ('+n+')']);
  const key='znj.prices.language';
@@ -1001,6 +1082,7 @@ EN_RULES.push(
  const attrs=['title','aria-label','aria-roledescription','alt','placeholder','aria-valuetext'];
  const originals=new WeakMap();
  function localize(node,attr){
+  if(node.parentElement?.closest('main [lang="zh-CN"],.zn-story[lang="zh-CN"]'))return;
   const old=attr?node.getAttribute(attr):node.data;
   if(!old)return;
   const saved=originals.get(node)?.[attr];

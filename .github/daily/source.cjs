@@ -19,7 +19,7 @@ function parseDialog(raw) {
   const lines = raw.slice(0, footer.index).split(/\r?\n/).map(s => s.trim())
     .filter(s => s && s !== '系统公告' && !/^共\s*\d+\s*条公告$/.test(s));
   const body = lines.join('\n');
-  const header = /^Product Update\s*·\s*(\d{4})\.(\d{1,2})\.(\d{1,2})(?:\s*[/–→-]\s*(?:(\d{4})\.)?(\d{1,2})\.(\d{1,2}))?$/im.exec(body);
+  const header = /^(?:Product Update|产品更新)\s*·\s*(\d{4})\.(\d{1,2})\.(\d{1,2})(?:\s*[/–→-]\s*(?:(\d{4})\.)?(\d{1,2})\.(\d{1,2}))?$/im.exec(body);
   if (!header) throw Error('公告缺少产品更新日期');
   const start = isoDate(...header.slice(1, 4));
   const end = header[5] ? isoDate(header[4] || String(+header[1] + Number(+header[5] < +header[2])), header[5], header[6]) : start;
@@ -122,7 +122,7 @@ function verifyPage(page) {
   if (url.origin + url.pathname !== HOME) throw Error('访客页发生跳转，未采集公告');
 }
 
-async function collect(browser) {
+async function collect(browser, day) {
   const context = await browser.newContext({
     locale: 'zh-CN', timezoneId: 'Asia/Shanghai', acceptDownloads: true,
     viewport: {width: 1440, height: 930}, deviceScaleFactor: 1
@@ -144,6 +144,8 @@ async function collect(browser) {
     await dialog.waitFor();
     const issue = await readStable(dialog);
     verifyPage(page);
+    if (day && issue.date < day) return issue;
+    if (day && issue.date > day) throw Error('原站公告日期超前');
     let image;
     try {
       image = await exportPng(page, dialog);

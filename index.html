@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8"><meta name="edition" content="9474e0fe22fac5f8"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8"><meta name="edition" content="62cd8b511c88b176"><meta name="price-source-date" content="2026-12-30"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#103b32">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; media-src 'self'; img-src 'self' data:; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
@@ -458,6 +458,13 @@ nav.discover{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;border-radius:
 .tools{margin:24px 2px 13px;justify-content:space-between}
 .tools>div{gap:18px}
 .tools h2{font-size:22px;letter-spacing:0}
+.priceDates h2{font-variant-numeric:tabular-nums;line-height:1.35}
+#priceSourceDate{display:block;color:#567165;font-size:13px;margin-top:3px;letter-spacing:.01em}
+.tools:has(#priceSourceDate:not([hidden])){flex-wrap:wrap;gap:5px 14px}
+@media(max-width:540px){
+ .tools:has(#priceSourceDate:not([hidden]))>div:last-child{gap:12px}
+ #priceSourceDate{font-size:12px}
+}
 .tools button{font-size:14px;color:var(--sub);min-height:36px}
 .tools button:hover{color:var(--p)}
 .tools .i{width:16px}
@@ -942,6 +949,7 @@ body.showHome{background:#061411;padding:0}
  #trackStage .vinyl span:after{animation:none}
 }
 
+html[lang="en"] .zn-story[lang="zh-CN"]::before{content:"Original in Chinese";color:#e5c58e;font-size:13px}
 #scrollArt{position:fixed;inset:0;background:radial-gradient(ellipse at center,#235142,#071e19 72%,#061411);z-index:10000;display:grid;place-items:center;color:#f0d39c;isolation:isolate;overflow:hidden}
 body.inScene{overflow:hidden}
 body.inScene #scrollArt.fallback #inkWorld{display:none}
@@ -1804,7 +1812,7 @@ header .bar>.znLang{margin-left:14px}
  </nav>
  <div class="qrKeep"><button type="button" data-save-card aria-haspopup="dialog">保存网站二维码</button><span>扫码进站，随时查报价</span><a href="./invitation.jpg" download="终南集·入画邀请函.jpg" class="qrFast">一键下载 ↓</a><button type="button" data-service aria-haspopup="dialog">微信客服 ↗</button></div>
  <div class="tools">
-  <div><h2>2026 年 12 月报价</h2><span id="total"></span></div>
+  <div><div class="priceDates"><h2 id="quoteDay">2026 年 12 月报价</h2><small id="priceSourceDate" hidden>价格资料日期 2026.12.30</small></div><span id="total"></span></div>
   <div><button id="help" data-i="info">计价说明</button><button id="shareSearch" data-i="share" aria-label="分享查询链接">分享<span>查询</span></button></div>
  </div>
  <section id="filters" aria-label="筛选模型">
@@ -1828,7 +1836,7 @@ header .bar>.znLang{margin-left:14px}
   <div id="cards"></div>
   <aside data-ad-slot="prices" hidden></aside><div class="morewrap"><button id="more" hidden>查看更多</button></div>
  </section>
- <footer>报价日期 2026.12.30<span>·</span>单位为人民币，1 ⚡ = 1 元<span>·</span><button id="sync">检查更新</button></footer>
+ <footer><time id="quoteFooter">报价日期 2026.12.30</time><span>·</span>单位为人民币，1 ⚡ = 1 元<span>·</span><button id="sync">检查更新</button></footer>
 <aside id="compareTray" hidden aria-label="已选模型"></aside></main>
 <noscript>请启用 JavaScript 来查询报价。也可以通过上方链接访问官网。</noscript>
 <button id="top" data-i="up" aria-label="回到顶部" title="回到顶部" hidden></button>
@@ -2262,9 +2270,9 @@ async function copyQuote(idx){
  const q=detail.qs.filter(q=>q.unit===detail.unit)[idx];
  const {m}=detail,r=m.ref,s=quoteSpec(m,q);
  const usage=isCenter?readUsage($('calc')):null;
- const msg=['终南集 AI 模型服务中心 · 2026 年 12 月报价',m.name,q.channel,(isCenter?'终南集价 ':'')+quoteText(q),s?'报价规格 '+s:q.billing,isCenter?priceSummary(m,q,usage.active?usage.nums:null):quoteContext(q),
+ const msg=['终南集 AI 模型服务中心 · '+quoteDayLabel(),m.name,q.channel,(isCenter?'终南集价 ':'')+quoteText(q),s?'报价规格 '+s:q.billing,isCenter?priceSummary(m,q,usage.active?usage.nums:null):quoteContext(q),
    specsText(m,true)?'模型支持范围（非单价承诺） '+specsText(m,true):'',
-   r?(r.exact?'官方参考 ':'相关参考 ')+r.vendor+' · '+r.price+' · '+r.scope+' '+r.url:'','报价日期 2026.12.30'].filter(Boolean).join('\n');
+   r?(r.exact?'官方参考 ':'相关参考 ')+r.vendor+' · '+r.price+' · '+r.scope+' '+r.url:'',sourceDateLabel()].filter(Boolean).join('\n');
  const text=isCenter?yuanText(msg).split('\n').map(line=>window.znjText?.(line)||line).join('\n'):msg;
  try{await navigator.clipboard.writeText(text);toast('报价已复制')}
  catch{
@@ -2554,7 +2562,7 @@ function inCategory(m,n){
 }
 function showHelp(){
  openModal('<h2 id="dialog-title">计价说明</h2>',`<section class="help">
- <h3>怎么读报价？</h3><p>本期报价日期为 2026.12.30。1 ⚡ 等于 1 元，M 代表百万 Token。输入、输出价和双折扣均按先输入、后输出排列。估算不含进位、最低消费与额外参考素材费用。</p>
+ <h3>怎么读报价？</h3><p data-date-note>报价日期按北京时间每日切换。价格资料日期为 2026.12.30。收到并核对新价目表后才更新价格。</p><p>1 ⚡ 等于 1 元，M 代表百万 Token。输入、输出价和双折扣均按先输入、后输出排列。估算不含进位、最低消费与额外参考素材费用。</p>
  <h3>如何挑选方案？</h3><p>卡片显示首个计费组内最低的单价或输入价，输出价取自同一方案。点击卡片后填写用量，会按总费用排序。方案编号仅在该模型本期报价中有效。不同方案即使同价，也可能有不同的服务条件。</p>
  <h3>能查哪些规格？</h3><p>「报价已确认」列出可确定价格对应分辨率的方案。「模型支持」表示这一版本可选的输出范围。「官方对比档」表示对照厂商价格时采用的参数。请以下方每条报价规格为准。</p>
  <h3>折扣怎么算？</h3><p>终南集价 ÷ 同档官方价 × 10 得出折数，保留至多两位小数。7 折表示付原价的 70%，节省 30%。输入和输出分别计算，填写用量后按双方总费用计算综合折扣。</p>
@@ -2593,7 +2601,7 @@ function receiveLink(event){
  if(modal.open)modal.close();
  const home=['','#home','#center','#intro','#works','#audio','#save','#advertise'].includes(location.hash)||/^#(track|film)=/.test(location.hash);
  document.body.classList.toggle('showHome',home);
- document.title=home?'终南集 · AI 模型服务中心':'终南集模型报价 · 2026 年 12 月报价';
+ document.title=home?'终南集 · AI 模型服务中心':'终南集模型报价 · '+quoteDayLabel();
  document.querySelector('meta[name="theme-color"]').content=home?'#071916':'#103b32';
  if(event)window.scrollTo(0,0);
  if(location.hash==='#works')requestAnimationFrame(()=>$('works').scrollIntoView());
@@ -2644,10 +2652,28 @@ if(daily&&/^\d{4}-\d\d-\d\d$/.test(daily.date)){
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 window.addEventListener('hashchange',receiveLink);
 receiveLink();
-// Recheck time-limited rates for tabs left open over the Beijing year boundary.
-let quotedYear=pricingYear(),yearTimer;
-function refreshPricingYear(){
- clearTimeout(yearTimer);
+// Change the displayed calendar day without redating the underlying price sheet.
+function quoteISO(){return new Date(Date.now()+28800000).toISOString().slice(0,10)}
+function quoteDayLabel(day=quoteISO()){
+ if(day<'2027-01-01')return '2026 年 12 月报价';
+ const [y,m,d]=day.split('-');
+ return y+'年'+Number(m)+'月'+Number(d)+'日报价';
+}
+function sourceDateLabel(day=quoteISO()){
+ return (day<'2027-01-01'?'报价日期 ':'价格资料日期 ')+'2026.12.30';
+}
+let quotedYear=pricingYear(),displayedDay,quoteTimer;
+function refreshQuoteDay(){
+ clearTimeout(quoteTimer);
+ const day=quoteISO(),daily=day>='2027-01-01';
+ if(day!==displayedDay){
+  displayedDay=day;
+  $('quoteDay').textContent=quoteDayLabel(day);
+  $('priceSourceDate').hidden=!daily;
+  $('quoteFooter').dateTime=daily?day:document.querySelector('meta[name="price-source-date"]').content;
+  $('quoteFooter').textContent=daily?'报价日期 '+day.replaceAll('-','.')+'（北京时间）':sourceDateLabel(day);
+  if(!document.body.classList.contains('showHome'))document.title='终南集模型报价 · '+quoteDayLabel(day);
+ }
  const year=pricingYear();
  if(year!==quotedYear){
   quotedYear=year;
@@ -2656,12 +2682,13 @@ function refreshPricingYear(){
   if(modal.open&&detail&&$('calc'))updateEstimates();
   if(modal.open)modal.querySelectorAll('.compareGroup').forEach(redrawComparison);
  }
- const until=Date.UTC(year+1,0,1)-28800000-Date.now();
- yearTimer=setTimeout(refreshPricingYear,Math.max(1,Math.min(until,86400000)));
+ const until=86400000-(Date.now()+28800000)%86400000;
+ quoteTimer=setTimeout(refreshQuoteDay,until);
 }
-refreshPricingYear();
-window.addEventListener('pageshow',refreshPricingYear);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshPricingYear()});
+refreshQuoteDay();
+window.addEventListener('pageshow',refreshQuoteDay);
+window.addEventListener('focus',refreshQuoteDay);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshQuoteDay()});
 const rev=document.querySelector('meta[name="edition"]').content;
 let checking=false,lastCheck=0;
 async function checkEdition(manual=false){
@@ -2684,7 +2711,7 @@ async function checkEdition(manual=false){
    if(manual)toast('已发现新版报价');
   }else if(manual)toast('已是最新发布版本');
  }catch{
-  $('fresh').textContent='暂时无法检查更新，当前显示 2026.12.30 的报价。';
+  $('fresh').textContent='暂时无法检查更新，价格资料日期为 2026.12.30。';
   $('fresh').hidden=false;
   if(manual)toast('请检查网络后重试');
  }finally{clearTimeout(timer);checking=false}
@@ -3548,6 +3575,8 @@ Object.assign(EN,{
  '查看往期公告，保存长图与朋友圈文案。':'Browse past updates and save posts for WeChat Moments.',
  '查看本期':'Read more',
  '换台设备，进度还在':'Switch devices, keep your progress',
+ '一张图，生成 3D 模型':'One image, one 3D model',
+ '用文字或图片生成 3D 模型，在线旋转查看，还能导出 GLB 文件。':'Create a 3D model from text or an image, rotate it in your browser and export it as a GLB file.',
  '电脑上提交的那段视频还在生成？出门后，用手机打开原会话接着看。':'Started a video on your computer? Open the same chat on your phone to check its progress.',
  '终南集官网 · 创作工具':'Zhongnanji · Creative tools',
  '你想先做哪件事？':'Where would you like to start?',
@@ -3909,6 +3938,12 @@ const termsEN={
 const literalTerms={...priceNotesEN,...termsEN};
 const literalPattern=new RegExp(Object.keys(literalTerms).sort((a,b)=>b.length-a.length).map(t=>t.replace(/[.*+?^$()|[\]\\]/g,'\\$&')).join('|'),'g');
 EN_RULES.push(
+ [/^报价日期按北京时间每日切换。价格资料日期为 ([\d.]+)。收到并核对新价目表后才更新价格。$/g,'The quote date follows Beijing time. Rates come from the $1 price sheet and change only after a new sheet is verified.'],
+ [/^1 ⚡ 等于 1 元，M 代表百万 Token。.*$/g,'One ⚡ equals ¥1. M means one million tokens. Paired prices and discounts show input first, then output. Estimates exclude rounding, minimum charges and extra media fees.'],
+ [/^暂时无法检查更新，价格资料日期为 ([\d.]+)。$/g,'Unable to check for updates. Price sheet dated $1.'],
+ [/^报价日期 ([\d.]+)（北京时间）$/g,'Quote date $1 (Beijing time)'],
+ [/^价格资料日期 ([\d.]+)$/g,'Price sheet · $1'],
+ [/^(?:终南集模型报价 · |终南集 AI 模型服务中心 · )?(\d{4})年(\d+)月(\d+)日报价$/g,(_,y,m,d)=>(_.startsWith('终南集')?'Zhongnanji · ':'')+'Prices · '+y+'-'+m.padStart(2,'0')+'-'+d.padStart(2,'0')],
  [/^本期报价日期为 ([\d.]+)。1 ⚡ 等于 1 元，M 代表百万 Token。.*$/g,'Prices as of $1. One ⚡ equals ¥1. M means one million tokens. Paired rates and percentages show input first, then output. Estimates exclude rounding, minimum charges and extra media fees.'],
  [/^暂时无法检查更新，当前显示 ([\d.]+) 的报价。$/g,'Unable to check for updates. Showing prices from $1.'],
  [/(\d{4}) 年 (\d+) 月报价/g,'Prices · $1-$2'],[/(\d+) 款模型/g,'$1 models'],[/(\d+) 条报价/g,'$1 quotes'],
@@ -3926,6 +3961,8 @@ EN_RULES.push(
  [/（/g,' ('],[/）Zhongnanji/g,') Zhongnanji'],[/）/g,')'],[/。/g,'. '],[/，|、/g,', '],[/；/g,', '],[/　/g,' · ']
 );
 
+ const story=document.querySelector('.zn-story');
+ if(story&&(!EN[story.querySelector('h2').textContent]||!EN[story.querySelector('p').textContent]))story.lang='zh-CN';
  Object.assign(EN,{'实用课程':'Tutorials','AI 应用超市':'AI apps','终南集 AI 模型服务中心':'Zhongnanji AI Model Hub','平权时代，AI 的问题交给 AI':'AI for everyone. Let AI do the work.'});
  EN_RULES.unshift([/^按(Token|秒|次|万字|万计费字符)（(\d+)）$/,(_,u,n)=>({Token:'Tokens','秒':'Seconds','次':'Jobs','万字':'10K chars','万计费字符':'10K chars'}[u])+' ('+n+')']);
  const key='znj.prices.language';
@@ -3949,6 +3986,7 @@ EN_RULES.push(
  const attrs=['title','aria-label','aria-roledescription','alt','placeholder','aria-valuetext'];
  const originals=new WeakMap();
  function localize(node,attr){
+  if(node.parentElement?.closest('main [lang="zh-CN"],.zn-story[lang="zh-CN"]'))return;
   const old=attr?node.getAttribute(attr):node.data;
   if(!old)return;
   const saved=originals.get(node)?.[attr];
